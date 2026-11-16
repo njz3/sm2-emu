@@ -185,8 +185,9 @@ picks one. For example, the four Virtua Fighter 2 revisions share one file:
 ```
 
 A clone lists only the chips it changes and takes the rest from its parent,
-even from the parent's archive. Model 1 and Model 3 archives can live in their
-own folders (`--model1-rom-dir`, `--model3-rom-dir` or the Paths tab).
+even from the parent's archive. Each system has its own folder on the Paths
+tab (`--model1-rom-dir`, `--model2-rom-dir`, `--model3-rom-dir`); Model 1 and
+Model 3 fall back to the Model 2 folder when theirs is empty.
 
 Dropping a `.zip` or `.7z` on the window starts that game. If a set can't
 start, a dialog says why and lists any missing chips.
@@ -412,6 +413,12 @@ the 2D layers without using xBR or ScaleFX.
 Volume, per-game volume, and **Music volume** for games with a separate music
 board (Star Wars Arcade, Sega Touring Car Championship and Top Skater), for
 example to mute copyrighted music in recordings.
+
+**Speakers** picks Stereo or Surround for the four-speaker Model 3 cabinets
+(Scud Race, Daytona USA 2, Sega Rally 2, The Lost World). Surround (`surround =
+true`) opens the output with four channels and plays the rear pair on rear
+speakers; Stereo folds them into the front pair. Other games are stereo
+either way, and a two-channel output device folds the rear pair itself.
 
 ### Custom textures
 

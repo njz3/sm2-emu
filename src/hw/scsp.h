@@ -68,7 +68,11 @@ public:
     /// whole voice.
     void set_slot_gains(const u16 gains[32]) override;
 
+    /// See ScspCore::set_madrs_mirror.
+    void set_madrs_mirror(bool enabled) override { m_madrs_mirror = enabled; }
+
     void midi_in(u8 value) override;
+
 
     /// Bytes waiting in the MIDI input FIFO. It has no overflow check, so a
     /// fast host (the Model 3 PowerPC) must hold back when it is full.
@@ -283,6 +287,9 @@ private:
     u8  m_midi_transmit_byte = 0;
 
     u32 m_random_state = 0x1234'5678;
+
+    /// See set_madrs_mirror. Configuration, not saved.
+    bool m_madrs_mirror = true;
 
     /// Warned-once flags for conditions upstream reports through popmessage or
     /// logerror on every occurrence, which would otherwise flood the log.

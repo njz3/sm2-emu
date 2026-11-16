@@ -506,7 +506,7 @@ void resolve_default_paths(Config* config, bool config_in_cwd,
             config_dir.empty() ? std::filesystem::path(".") : std::filesystem::path(config_dir);
         config->artwork_dir = (dir / "artwork").string();
     }
-    // rom_dir intentionally left empty: no sensible default.
+    // model2_rom_dir intentionally left empty: no sensible default.
 }
 
 namespace {
@@ -807,6 +807,8 @@ bool load_config_stream(std::istream& file, const std::string& path, Config* out
             }
         } else if (key == "language") {
             out->language = value.empty() ? "auto" : value;
+        } else if (key == "theme") {
+            out->theme = value.empty() ? "ink" : lowered(value);
         } else if (key == "show_notifications") {
             if (!parse_bool(value, &out->show_notifications)) {
                 bad_value();
@@ -1321,6 +1323,10 @@ bool load_config_stream(std::istream& file, const std::string& path, Config* out
             if (!parse_bool(value, &out->game_volume)) {
                 bad_value();
             }
+        } else if (key == "surround") {
+            if (!parse_bool(value, &out->surround)) {
+                bad_value();
+            }
         } else if (key.rfind("volume_", 0) == 0 && key.size() > 7) {
             u32 percent = 0;
             if (parse_u32(value, &percent)) {
@@ -1329,10 +1335,10 @@ bool load_config_stream(std::istream& file, const std::string& path, Config* out
             } else {
                 bad_value();
             }
-        } else if (key == "rom_dir") {
-            out->rom_dir = value;
         } else if (key == "model1_rom_dir") {
             out->model1_rom_dir = value;
+        } else if (key == "model2_rom_dir" || key == "rom_dir") {  // rom_dir: the older spelling
+            out->model2_rom_dir = value;
         } else if (key == "model3_rom_dir") {
             out->model3_rom_dir = value;
         } else if (key == "nvram_dir") {
@@ -1591,6 +1597,7 @@ void write_config(std::ostream& out, const Config& config)
         << "\n[audio]\n"
         << "scsp_core = " << config.scsp_core << "\n"
         << "music_volume = " << config.music_volume << "\n"
+        << "surround = " << bool_text(config.surround) << "\n"
         << "game_volume = " << bool_text(config.game_volume) << "\n";
     for (const auto& [family, percent] : config.game_volumes) {
         if (percent != Config::kDefaultGameVolume) {
@@ -1598,8 +1605,8 @@ void write_config(std::ostream& out, const Config& config)
         }
     }
     out << "\n[paths]\n"
-        << "rom_dir = " << config.rom_dir << "\n"
         << "model1_rom_dir = " << config.model1_rom_dir << "\n"
+        << "model2_rom_dir = " << config.model2_rom_dir << "\n"
         << "model3_rom_dir = " << config.model3_rom_dir << "\n"
         << "nvram_dir = " << config.nvram_dir << "\n"
         << "screenshot_dir = " << config.screenshot_dir << "\n"
@@ -1697,6 +1704,7 @@ void write_config(std::ostream& out, const Config& config)
         << "telemetry_forza = " << config.telemetry_forza << "\n"
         << "\n[system]\n"
         << "language = " << config.language << "\n"
+        << "theme = " << config.theme << "\n"
         << "input_background = " << bool_text(config.input_background) << "\n"
         << "rewind = " << bool_text(config.rewind) << "\n"
         << "rewind_buffer_mb = " << config.rewind_buffer_mb << "\n";

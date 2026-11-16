@@ -30,6 +30,7 @@
 #include <array>
 #include <cstring>
 #include <unordered_map>
+#include <unordered_set>
 
 namespace sm2::hw {
 namespace {
@@ -143,6 +144,7 @@ void Model2Sound::wire_scsp()
         m_scsp->set_midi_out_handler(m_midi_out_handler);
     }
     m_scsp->set_slot_gains(m_slot_gains.data());
+    m_scsp->set_madrs_mirror(m_madrs_mirror);
 }
 
 bool Model2Sound::set_scsp_core(ScspCoreKind kind)
@@ -504,6 +506,16 @@ void Model2Sound::configure_balance(const std::string& game_name)
         m_slot_gains.fill(it->second);
         m_scsp->set_slot_gains(m_slot_gains.data());
     }
+}
+
+void Model2Sound::configure_madrs_mirror(const std::string& game_name)
+{
+    static const std::unordered_set<std::string> kNoMirror = {
+        "doa", "doaa", "doaab", "doaae", "doab",
+        "vf2", "vf2a", "vf2b", "vf2o",
+    };
+    m_madrs_mirror = kNoMirror.count(game_name) == 0;
+    m_scsp->set_madrs_mirror(m_madrs_mirror);
 }
 
 void Model2Sound::write16(u32 address, u16 value)

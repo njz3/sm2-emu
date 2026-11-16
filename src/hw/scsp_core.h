@@ -104,6 +104,12 @@ public:
     /// voice. All unity leaves the mixer bit-exact. The hook for the per-set gain.
     virtual void set_slot_gains(const u16 gains[32]) = 0;
 
+    /// Whether 0x7C0-0x7FF mirrors MADRS, as in MAME and Supermodel (the default).
+    /// DOA and VF2 load MADRS and then clear that range, which wipes their delays
+    /// if it mirrors; VF3 does the same and only sounds right if it does. The
+    /// Mednafen core never mirrors, so it ignores this.
+    virtual void set_madrs_mirror(bool /*enabled*/) {}
+
     /// A byte arrived from the host's UART.
     virtual void midi_in(u8 value) = 0;
 

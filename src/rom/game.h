@@ -223,6 +223,7 @@ enum class SideFill : u8 {
     Menu,       ///< Black only for a row-scroll layer's foreground tiles,
                 ///< which is how some games build their menu panels.
     Pillarbox,  ///< Keep the whole picture 4:3 with black side bars.
+    Stretch,    ///< Model 3: stretch the backdrop across.
 };
 
 /// Which command set a title's force-feedback drive board speaks.
@@ -467,6 +468,9 @@ struct GameSpec {
     /// True when the positional-gun cabinet has a Missile button (Behind Enemy
     /// Lines: IN1 bits 0x10/0x20) rather than an off-screen reload.
     bool gun_missile = false;
+
+    /// Hand-held positional gun: Keisho's crosshair, off-screen on bit 1.
+    bool gun_handheld = false;
 
     /// True when the title will not start until its motion base answers on the
     /// I/O controller's ports D and E (Rail Chase 2). Acknowledged as MAME does.
