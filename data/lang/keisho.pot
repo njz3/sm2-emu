@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Keisho\n"
 "Report-Msgid-Bugs-To: https://github.com/Keisho-Emu/Keisho/issues\n"
-"POT-Creation-Date: 2026-11-15 01:06+1000\n"
+"POT-Creation-Date: 2026-11-16 11:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -35,12 +35,17 @@ msgstr ""
 
 #: src/main.cpp
 #, c-format
-msgid "State saved: %s"
+msgid "Save failed: %s"
 msgstr ""
 
 #: src/main.cpp
 #, c-format
-msgid "Save failed: %s"
+msgid "Delete failed: %s"
+msgstr ""
+
+#: src/main.cpp
+#, c-format
+msgid "State saved: %s"
 msgstr ""
 
 #: src/main.cpp
@@ -59,8 +64,15 @@ msgid "State deleted: %s"
 msgstr ""
 
 #: src/main.cpp
-#, c-format
-msgid "Delete failed: %s"
+#, no-c-format
+msgid "Cannot write to the write folder"
+msgstr ""
+
+#: src/main.cpp
+#, no-c-format
+msgid ""
+"Nothing is saved: the settings and the game saves are read\n"
+"from the usual folders and not written."
 msgstr ""
 
 #: src/osd/app_menu_macos.mm
@@ -474,12 +486,51 @@ msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
-msgid "Fullscreen"
+msgid "Window"
 msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
-msgid "In windowed mode."
+msgid "Window, stretched"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Full screen"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Full screen, stretched"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Borderless full screen"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Borderless full screen, stretched"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"Full screen switches the screen to the window size below (the closest mode "
+"it has). Borderless full screen covers it with a window at the desktop's "
+"resolution, without switching it. Stretched: the frame fills the window or "
+"the screen."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Display mode"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "The window, or the screen mode in full screen."
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -554,30 +605,45 @@ msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
-msgid "16:9"
+msgid "16:9 black bars"
 msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
-msgid "4:3"
+msgid "4:3 black bars"
 msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
-msgid "Square pixels"
+msgid "Original"
 msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
-msgid "Stretch"
+msgid "16:9 stretched"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "4:3 cropped"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "4:3 stretched"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "16:9 cropped"
 msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
 msgid ""
-"4:3 is the arcade monitor's shape. Square pixels shows the raw 496x384, "
-"slightly narrow. 16:9 draws the 3D wider with the 2D in the middle (GPU "
-"renderers). Stretch fills the window."
+"The frame, and how the picture fills it. Original: the raw 496x384 shape. "
+"Black bars: the whole picture in the frame. Stretched: filling it, "
+"distorted. Cropped: filling it at its proportions, the rest cut."
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -588,6 +654,45 @@ msgstr ""
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "The shape the picture is shown at."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Crop position"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"Instead of cutting them, the parts left out are squeezed onto the edges as "
+"on a cylinder seen face on: the whole picture stays visible."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Bend the cut parts onto the edges"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Undistorted middle"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Curvature radius"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"Experimental: the 3D drawn wider, the 2D kept 4:3 in the middle; the picture "
+"is then 16:9. GPU renderers only."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Draw the 3D in 16:9"
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -871,6 +976,35 @@ msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
+msgid "SCSP sound chip"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Mednafen (in progress)"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"Which emulation of the Model 2A/2B/2C sound chip to use. A save state only "
+"loads with the one it was made with. Mednafen's is being brought over (SCSP."
+"md): slots, FM and the effects DSP are in; it is still being compared game "
+"by game."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Emulation"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Model 2A, 2B and 2C."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
 msgid "Output"
 msgstr ""
 
@@ -1066,6 +1200,11 @@ msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
+msgid "Fullscreen"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
 msgid "Screenshot"
 msgstr ""
 
@@ -1087,11 +1226,6 @@ msgstr ""
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Playing"
-msgstr ""
-
-#: src/osd/gui.cpp
-#, no-c-format
-msgid "Window"
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -1160,6 +1294,35 @@ msgstr ""
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Takes effect at the next game launch."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Buffered (Supermodel)"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Original (MAME)"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"Original: MAME's ring, each cabinet's frames sent at its vertical blank "
+"(UDP). Buffered: as Supermodel, every cabinet's data exchanged at the end of "
+"each frame (TCP), the cabinets numbered in the ring's order. Every cabinet "
+"of a ring needs the same."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Link mode"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Model 1 and 2."
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -1290,6 +1453,23 @@ msgid "Establishing the ring..."
 msgstr ""
 
 #: src/osd/gui.cpp
+#, c-format
+msgid "No connection to the next cabinet (%s, TCP) yet."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, c-format
+msgid "No connection from the previous cabinet (port %u, TCP) yet."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"Is the game running there with the buffered link mode, and do the firewalls "
+"let TCP in on these ports?"
+msgstr ""
+
+#: src/osd/gui.cpp
 #, no-c-format
 msgid "Cabinet outputs"
 msgstr ""
@@ -1324,6 +1504,24 @@ msgstr ""
 #: src/osd/gui.cpp
 #, no-c-format
 msgid ""
+"When a game starts, announces it and the outputs port once to tools on this "
+"machine that wait for it, as Supermodel does (8001, which BackForceFeeder "
+"listens on). 0 turns it off."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "0 is off."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Announce port (UDP)"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
 "The same outputs over MAME's Windows message protocol, for tools that hook "
 "MAME that way."
 msgstr ""
@@ -1331,6 +1529,68 @@ msgstr ""
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Windows outputs"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Network outputs off."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, c-format
+msgid "Not listening: %s"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Not listening."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Listening; no tool connected."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, c-format
+msgid "%zu tool(s) connected."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "What this game sends"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Name"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Type"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Meaning"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Value"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"Each line goes as \"name = value\" on the TCP port, at each change; a client "
+"that connects gets every known value first. Value: the last sent."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "The values show once the outputs are on."
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -1491,6 +1751,28 @@ msgstr ""
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Settings file"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Save for this game"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, c-format
+msgid ""
+"These settings in %s, beside the common file, read instead of it for this "
+"game from now on."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "This game's own settings"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Changes are saved to this game's own file."
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -2116,6 +2398,11 @@ msgid ""
 msgstr ""
 
 #: src/osd/gui.cpp
+#, c-format
+msgid "key %s"
+msgstr ""
+
+#: src/osd/gui.cpp
 #, no-c-format
 msgid "unbound"
 msgstr ""
@@ -2217,7 +2504,9 @@ msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
-msgid "Click, then press a button or pull a trigger. Right-click to unbind."
+msgid ""
+"Click, then press a button or pull a trigger. Right-click to unbind. A key "
+"works too, and leaves its default role."
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -2227,7 +2516,7 @@ msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
-msgid "press a button..."
+msgid "press a button or a key..."
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -2424,6 +2713,30 @@ msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
+msgid "Automatic"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, c-format
+msgid "%s (not connected)"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"The device the steering and pedals are read from. Automatic: the first that "
+"looks like a wheel. Devices sharing a name (a base's wheel, pedals and "
+"shifter) are numbered #2, #3... in the order the system lists them. While "
+"the one chosen is not connected, Automatic reads."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Wheel device"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
 msgid ""
 "Wheel force on driving games: centring and cornering forces decoded from the "
 "game's own drive-board commands, plus an impact jolt when you hit something."
@@ -2437,6 +2750,22 @@ msgstr ""
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "The drive board's forces, on a wheel that can make them."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"Automatic: the wheel the steering is read from. A device chosen here gets "
+"the forces alone, wherever the steering is read from: read from vJoy and "
+"felt on a wheel, or the other way round. While it is not connected, "
+"Automatic plays them. Takes effect at once; kept by its name. Devices "
+"sharing a name (a base's wheel, pedals and shifter) are numbered #2, #3... "
+"in the order Windows lists them."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Force feedback device"
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -2633,13 +2962,21 @@ msgid "axis %d"
 msgstr ""
 
 #: src/osd/gui.cpp
+#, c-format
+msgid "on %s"
+msgstr ""
+
+#: src/osd/gui.cpp
 #, no-c-format
 msgid "Buttons"
 msgstr ""
 
 #: src/osd/gui.cpp
 #, no-c-format
-msgid "Click a value, then press the wheel button for that control."
+msgid ""
+"Click a value, then press the wheel button for that control. A key can be "
+"bound as well: it then leaves its default role. The emulator's keys (Esc, F6 "
+"to F12, P, Tab, Backspace) cannot be."
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -2898,6 +3235,11 @@ msgstr ""
 msgid ""
 "Click a value, then press the button on that player's gun. With no gun, a "
 "mouse button binds too."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "press a button..."
 msgstr ""
 
 #: src/osd/gui.cpp
