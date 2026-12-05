@@ -1151,13 +1151,37 @@ void Gui::page_audio(ui::Kit& kit, Config& config)
     kit.end_group();
 
     kit.begin_group(tr("Volume"));
+    // Each platform's level: their sound boards do not output the same.
+    {
+        struct PlatformRow { const char* name; u32* level; };
+        const PlatformRow rows[] = {
+            {N_("Model 1 volume"), &config.model1_volume},
+            {N_("Model 2 volume"), &config.model2_volume},
+            {N_("Model 3 volume"), &config.model3_volume},
+        };
+        for (const PlatformRow& row : rows) {
+            int  level = static_cast<int>(*row.level);
+            char shown[16];
+            std::snprintf(shown, sizeof shown, "%d%%", level);
+            kit.tip(tr("Every game of this platform louder or quieter, over its per-game volume: the sound "
+                       "boards do not all output the same level, and a cabinet's games may play quieter than "
+                       "its front end. Above 100% loud sounds can clip."));
+            ui::Kit::Opts opts;
+            opts.id = row.name;
+            if (kit.slider(tr(row.name), tr("Its games, over their own level."), level, 0,
+                           static_cast<int>(Config::kMaxPlatformVolume), 10, shown, opts)) {
+                *row.level = static_cast<u32>(level);
+            }
+        }
+    }
     {
         int  music = static_cast<int>(config.music_volume);
         char shown[16];
         std::snprintf(shown, sizeof shown, "%d%%", music);
         kit.tip(tr("Only for games with a separate music board: Star Wars Arcade, Sega Touring Car "
                    "Championship, Top Skater and the Model 3 games with a DSB. Sound effects stay as they are."));
-        if (kit.slider(tr("Music volume"), tr("The music board's level, where a game has one."), music, 0, 100, 5, shown)) {
+        if (kit.slider(tr("Music volume"), tr("The music board's level, where a game has one."), music, 0,
+                       static_cast<int>(Config::kMaxMusicVolume), 5, shown)) {
             config.music_volume = static_cast<u32>(music);
         }
     }
@@ -3751,8 +3775,9 @@ void Gui::page_wheel(ui::Kit& kit, Config& config, Input* input)
         int v = static_cast<int>(config.wheel_ffb_strength);
         kit.tip(tr("A gain on every force of the drive board. At 100%, the board's full power (63) gives the "
                    "wheel's full force, every force in proportion. 200% doubles every force: those above half "
-                   "the board's power (32, Sega Rally's strongest torque) then saturate."));
-        if (kit.slider(tr("Resistance"), nullptr, v, 0, 200, 10, pct(v), ffb_off)) {
+                   "the board's power (32, Sega Rally's strongest torque) then saturate; 300% triples them."));
+        if (kit.slider(tr("Resistance"), nullptr, v, 0, static_cast<int>(Config::kMaxFfbStrength), 10, pct(v),
+                       ffb_off)) {
             config.wheel_ffb_strength = static_cast<u32>(v);
         }
     }

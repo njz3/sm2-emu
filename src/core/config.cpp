@@ -1315,7 +1315,17 @@ bool load_config_stream(std::istream& file, const std::string& path, Config* out
         } else if (key == "music_volume") {
             u32 percent = 0;
             if (parse_u32(value, &percent)) {
-                out->music_volume = std::min<u32>(percent, 100);
+                out->music_volume = std::min(percent, Config::kMaxMusicVolume);
+            } else {
+                bad_value();
+            }
+        } else if (key == "model1_volume" || key == "model2_volume" || key == "model3_volume") {
+            u32 percent = 0;
+            if (parse_u32(value, &percent)) {
+                u32& level = key[5] == '1' ? out->model1_volume
+                           : key[5] == '3' ? out->model3_volume
+                                           : out->model2_volume;
+                level = std::min(percent, Config::kMaxPlatformVolume);
             } else {
                 bad_value();
             }
@@ -1394,7 +1404,7 @@ bool load_config_stream(std::istream& file, const std::string& path, Config* out
     // A window smaller than the raster is not useful and a zero one is not valid.
     out->window_width  = std::max(out->window_width, 256u);
     out->window_height = std::max(out->window_height, 192u);
-    out->wheel_ffb_strength    = std::min(out->wheel_ffb_strength, 200u);
+    out->wheel_ffb_strength    = std::min(out->wheel_ffb_strength, Config::kMaxFfbStrength);
 
     // An ini from before aspect_ratio: its aspect_mode's square pixels and
     // stretch are aspect_ratio and display_stretch now, and aspect_mode keeps
@@ -1597,6 +1607,9 @@ void write_config(std::ostream& out, const Config& config)
         << "\n[audio]\n"
         << "scsp_core = " << config.scsp_core << "\n"
         << "music_volume = " << config.music_volume << "\n"
+        << "model1_volume = " << config.model1_volume << "\n"
+        << "model2_volume = " << config.model2_volume << "\n"
+        << "model3_volume = " << config.model3_volume << "\n"
         << "surround = " << bool_text(config.surround) << "\n"
         << "game_volume = " << bool_text(config.game_volume) << "\n";
     for (const auto& [family, percent] : config.game_volumes) {

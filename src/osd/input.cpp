@@ -1874,7 +1874,7 @@ void Input::update_force_feedback(const rom::GameSpec& game)
         // The gain: at 100 % the board's full power gives the wheel's full
         // force, and a command at full strength Sega Rally's strongest torque.
         const int board_full = static_cast<int>(
-            std::clamp(m_wheel_settings.strength, 0u, 200u) * 32767 / 100);
+            std::clamp(m_wheel_settings.strength, 0u, Config::kMaxFfbStrength) * 32767 / 100);
         const int command_full = board_full * kBoardFullPower / kBoardFullRange;
         const int mag = command.strength * command_full / kDriveFull;
         // The board's motor stiction level, added to every force it outputs.

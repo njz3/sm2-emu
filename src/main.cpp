@@ -922,6 +922,12 @@ void copy_in(const std::filesystem::path& from, const std::filesystem::path& to,
 }
 
 /// Scale interleaved samples by `percent` of full level, saturating.
+/// The Model a game runs on, 1, 2 or 3, for its platform volume.
+int platform_of(const sm2::rom::GameSpec& game)
+{
+    return game.board == sm2::rom::Board::Model1 ? 1 : game.board == sm2::rom::Board::Model3 ? 3 : 2;
+}
+
 void apply_volume(std::span<const sm2::s16> in, sm2::u32 percent, std::vector<sm2::s16>* out)
 {
     out->resize(in.size());
@@ -1288,6 +1294,9 @@ void merge_file_settings(Options* options, const sm2::Config& from_file)
     options->config.pad_layouts           = from_file.pad_layouts;
     options->config.wheel_steer_deadzone  = from_file.wheel_steer_deadzone;
     options->config.music_volume          = from_file.music_volume;
+    options->config.model1_volume         = from_file.model1_volume;
+    options->config.model2_volume         = from_file.model2_volume;
+    options->config.model3_volume         = from_file.model3_volume;
     options->config.game_volume           = from_file.game_volume;
     options->config.game_volumes          = from_file.game_volumes;
     if (!options->given.outputs_network) {
@@ -2048,7 +2057,7 @@ int main(int argc, char** argv)
         return sm2::run_agent(*machine_iface, sound_board, loaded->game,
                               {options.agent_device, wheel_settings_from(options.config),
                                options.agent_show, options.config.throttle,
-                               options.config.volume_for(game_family(loaded->game))});
+                               options.config.volume_for(game_family(loaded->game), platform_of(loaded->game))});
     }
 
     // No window, no Vulkan: just run the machine and report where it got to.
@@ -3604,7 +3613,8 @@ int main(int argc, char** argv)
                     const std::span<const s16> produced = sound_board->pending_samples();
                     const std::span<const s16> played   = audio.channels() == 4 ? sound_board->pending_quad_samples()
                                                                                 : produced;
-                    const u32 volume = options.config.volume_for(game_family(loaded->game));
+                    const u32 volume =
+                        options.config.volume_for(game_family(loaded->game), platform_of(loaded->game));
                     if (volume == Config::kDefaultGameVolume) {
                         audio.submit(played);
                     } else {

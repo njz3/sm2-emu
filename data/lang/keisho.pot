@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Keisho\n"
 "Report-Msgid-Bugs-To: https://github.com/Keisho-Emu/Keisho/issues\n"
-"POT-Creation-Date: 2026-11-16 11:20+0100\n"
+"POT-Creation-Date: 2026-12-06 00:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1053,6 +1053,34 @@ msgstr ""
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Volume"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Model 1 volume"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Model 2 volume"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Model 3 volume"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"Every game of this platform louder or quieter, over its per-game volume: the "
+"sound boards do not all output the same level, and a cabinet's games may "
+"play quieter than its front end. Above 100% loud sounds can clip."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Its games, over their own level."
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -2774,7 +2802,7 @@ msgid ""
 "A gain on every force of the drive board. At 100%, the board's full power "
 "(63) gives the wheel's full force, every force in proportion. 200% doubles "
 "every force: those above half the board's power (32, Sega Rally's strongest "
-"torque) then saturate."
+"torque) then saturate; 300% triples them."
 msgstr ""
 
 #: src/osd/gui.cpp

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Keisho\n"
 "Report-Msgid-Bugs-To: https://github.com/Keisho-Emu/Keisho/issues\n"
-"POT-Creation-Date: 2026-11-16 11:20+0100\n"
+"POT-Creation-Date: 2026-12-06 00:31+0100\n"
 "PO-Revision-Date: 2026-10-09 12:00+1000\n"
 "Last-Translator: machine translation, needs review\n"
 "Language-Team: French\n"
@@ -444,7 +444,10 @@ msgstr "Logiciel"
 msgid ""
 "Which renderer draws the game. The software renderer needs no GPU and suits "
 "small boards; Vulkan and OpenGL pull ahead on desktop graphics."
-msgstr "Le moteur qui dessine le jeu. Le rendu logiciel se passe de GPU et convient aux petites cartes ; Vulkan et OpenGL prennent l'avantage sur une carte graphique de PC."
+msgstr ""
+"Le moteur qui dessine le jeu. Le rendu logiciel se passe de GPU et convient "
+"aux petites cartes ; Vulkan et OpenGL prennent l'avantage sur une carte "
+"graphique de PC."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -471,7 +474,9 @@ msgstr "La carte sur laquelle dessinent les rendus GPU."
 msgid ""
 "Waits for the display before showing a frame. Stops tearing; adds up to a "
 "frame of delay."
-msgstr "Attend l'écran avant d'afficher une image. Supprime le déchirement ; ajoute jusqu'à une image de retard."
+msgstr ""
+"Attend l'écran avant d'afficher une image. Supprime le déchirement ; ajoute "
+"jusqu'à une image de retard."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -520,7 +525,11 @@ msgid ""
 "it has). Borderless full screen covers it with a window at the desktop's "
 "resolution, without switching it. Stretched: the frame fills the window or "
 "the screen."
-msgstr "Le plein écran passe l'écran à la taille de fenêtre ci-dessous (son mode le plus proche). Le plein écran sans bordure le couvre d'une fenêtre à la résolution du bureau, sans le changer de mode. Étiré : l'image remplit la fenêtre ou l'écran."
+msgstr ""
+"Le plein écran passe l'écran à la taille de fenêtre ci-dessous (son mode le "
+"plus proche). Le plein écran sans bordure le couvre d'une fenêtre à la "
+"résolution du bureau, sans le changer de mode. Étiré : l'image remplit la "
+"fenêtre ou l'écran."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -552,7 +561,10 @@ msgstr "Image"
 msgid ""
 "Internal 3D rendering resolution, times the native 496x384. Higher is "
 "crisper 3D; the 2D stays sharp either way. GPU renderers only."
-msgstr "Résolution interne du rendu 3D, en multiple du 496x384 d'origine. Plus haut, la 3D est plus nette ; la 2D reste nette dans tous les cas. Rendus GPU uniquement."
+msgstr ""
+"Résolution interne du rendu 3D, en multiple du 496x384 d'origine. Plus haut, "
+"la 3D est plus nette ; la 2D reste nette dans tous les cas. Rendus GPU "
+"uniquement."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -590,7 +602,10 @@ msgid ""
 "How the finished frame is magnified to the window. Sharp keeps 2D text crisp "
 "without the shimmer Nearest shows at odd sizes. Integer snaps to a whole "
 "multiple, with black bars."
-msgstr "Comment l'image finie est agrandie à la fenêtre. Net garde le texte 2D précis sans le scintillement de Plus proche aux tailles non entières. Entier s'arrête à un multiple entier, avec des bandes noires."
+msgstr ""
+"Comment l'image finie est agrandie à la fenêtre. Net garde le texte 2D "
+"précis sans le scintillement de Plus proche aux tailles non entières. Entier "
+"s'arrête à un multiple entier, avec des bandes noires."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -643,7 +658,10 @@ msgid ""
 "The frame, and how the picture fills it. Original: the raw 496x384 shape. "
 "Black bars: the whole picture in the frame. Stretched: filling it, "
 "distorted. Cropped: filling it at its proportions, the rest cut."
-msgstr "Le cadre, et comment l'image le remplit. Original : la forme brute 496x384. Bandes noires : toute l'image dans le cadre. Étiré : le remplit, déformée. Recadré : le remplit à ses proportions, le reste coupé."
+msgstr ""
+"Le cadre, et comment l'image le remplit. Original : la forme brute 496x384. "
+"Bandes noires : toute l'image dans le cadre. Étiré : le remplit, déformée. "
+"Recadré : le remplit à ses proportions, le reste coupé."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -665,7 +683,9 @@ msgstr "Position du recadrage"
 msgid ""
 "Instead of cutting them, the parts left out are squeezed onto the edges as "
 "on a cylinder seen face on: the whole picture stays visible."
-msgstr "Au lieu d'être coupées, les parties en trop sont resserrées sur les bords comme sur un cylindre vu de face : toute l'image reste visible."
+msgstr ""
+"Au lieu d'être coupées, les parties en trop sont resserrées sur les bords "
+"comme sur un cylindre vu de face : toute l'image reste visible."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -687,7 +707,9 @@ msgstr "Rayon de courbure"
 msgid ""
 "Experimental: the 3D drawn wider, the 2D kept 4:3 in the middle; the picture "
 "is then 16:9. GPU renderers only."
-msgstr "Expérimental : la 3D dessinée plus large, la 2D gardée en 4:3 au milieu ; l'image est alors en 16:9. Rendus GPU uniquement."
+msgstr ""
+"Expérimental : la 3D dessinée plus large, la 2D gardée en 4:3 au milieu ; "
+"l'image est alors en 16:9. Rendus GPU uniquement."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -699,7 +721,9 @@ msgstr "Dessiner la 3D en 16:9"
 msgid ""
 "Where the picture's black sits. 50% matches an arcade capture; lower is "
 "darker."
-msgstr "Le niveau du noir de l'image. 50 % correspond à une capture de borne ; plus bas est plus sombre."
+msgstr ""
+"Le niveau du noir de l'image. 50 % correspond à une capture de borne ; plus "
+"bas est plus sombre."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -712,7 +736,10 @@ msgid ""
 "In fullscreen, frame the 4:3 picture with an image from the bezels folder: "
 "<game>.png, the parent set's, or default.png. The picture fills the image's "
 "transparent window."
-msgstr "En plein écran, encadre l'image 4:3 d'une image du dossier bezels : <jeu>.png, celle du jeu parent, ou default.png. L'image du jeu remplit sa fenêtre transparente."
+msgstr ""
+"En plein écran, encadre l'image 4:3 d'une image du dossier bezels : <jeu>."
+"png, celle du jeu parent, ou default.png. L'image du jeu remplit sa fenêtre "
+"transparente."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -734,7 +761,9 @@ msgstr "Filtre CRT"
 msgid ""
 "A cosmetic arcade-monitor look over the finished frame: scanlines, a shadow "
 "mask, glow and optional curvature. Purely visual."
-msgstr "Un aspect de moniteur d'arcade sur l'image finie : lignes de balayage, masque, halo et courbure au choix. Purement visuel."
+msgstr ""
+"Un aspect de moniteur d'arcade sur l'image finie : lignes de balayage, "
+"masque, halo et courbure au choix. Purement visuel."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -806,7 +835,9 @@ msgstr "Anisotropie"
 msgid ""
 "Edge-smooth the 2D layers (HUD, text, menus). xBR and ScaleFX round "
 "diagonals; Faithful keeps crisp pixels."
-msgstr "Lisse les contours des couches 2D (HUD, texte, menus). xBR et ScaleFX arrondissent les diagonales ; Fidèle garde des pixels nets."
+msgstr ""
+"Lisse les contours des couches 2D (HUD, texte, menus). xBR et ScaleFX "
+"arrondissent les diagonales ; Fidèle garde des pixels nets."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -829,7 +860,9 @@ msgid ""
 "The hardware draws see-through surfaces (lights, glass, shadows) as a "
 "checkerboard. Blended draws the 50% see-through surface it is trying to "
 "achieve."
-msgstr "Le matériel dessine les surfaces transparentes (lumières, vitres, ombres) en damier. Mélangé dessine la transparence à 50 % que ce damier imite."
+msgstr ""
+"Le matériel dessine les surfaces transparentes (lumières, vitres, ombres) en "
+"damier. Mélangé dessine la transparence à 50 % que ce damier imite."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -841,7 +874,9 @@ msgstr "Transparence"
 msgid ""
 "Draw the scenery to the edge of the course instead of the arcade's short "
 "range, so it no longer pops in. Daytona USA only."
-msgstr "Dessine le décor jusqu'au bout du circuit au lieu de la courte portée de la borne, pour qu'il n'apparaisse plus d'un coup. Daytona USA uniquement."
+msgstr ""
+"Dessine le décor jusqu'au bout du circuit au lieu de la courte portée de la "
+"borne, pour qu'il n'apparaisse plus d'un coup. Daytona USA uniquement."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -858,7 +893,9 @@ msgstr "Distance d'affichage étendue"
 msgid ""
 "Replace the game's 3D textures with images saved in saves/textures/<game>/"
 "load, named as dumped. GPU renderers only."
-msgstr "Remplace les textures 3D du jeu par les images de saves/textures/<jeu>/load, nommées comme à l'extraction. Rendus GPU uniquement."
+msgstr ""
+"Remplace les textures 3D du jeu par les images de saves/textures/<jeu>/load, "
+"nommées comme à l'extraction. Rendus GPU uniquement."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -893,7 +930,10 @@ msgid ""
 "Collect every 3D texture the game draws and write them, with an index.html "
 "to browse, to saves/textures/<game>/dump when the game exits or this is "
 "turned off."
-msgstr "Recueille chaque texture 3D que dessine le jeu et les écrit, avec un index.html pour les parcourir, dans saves/textures/<jeu>/dump quand le jeu se ferme ou que ce réglage est coupé."
+msgstr ""
+"Recueille chaque texture 3D que dessine le jeu et les écrit, avec un index."
+"html pour les parcourir, dans saves/textures/<jeu>/dump quand le jeu se "
+"ferme ou que ce réglage est coupé."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -915,7 +955,9 @@ msgstr "Performances"
 msgid ""
 "Hold the machine to its own 57.5 Hz. Off runs as fast as the host can, "
 "without sound sync."
-msgstr "Tient la machine à ses 57,5 Hz. Coupé, elle tourne aussi vite que le PC le permet, sans synchro du son."
+msgstr ""
+"Tient la machine à ses 57,5 Hz. Coupé, elle tourne aussi vite que le PC le "
+"permet, sans synchro du son."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -932,7 +974,9 @@ msgstr "Tourner aux 57,5 Hz de la borne."
 msgid ""
 "The software renderer draws each frame on a second thread, one frame behind "
 "the emulation."
-msgstr "Le rendu logiciel dessine chaque image sur un second thread, une image derrière l'émulation."
+msgstr ""
+"Le rendu logiciel dessine chaque image sur un second thread, une image "
+"derrière l'émulation."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -949,7 +993,9 @@ msgstr "Rendu logiciel sur un second thread"
 msgid ""
 "On a big.LITTLE chip, the drawing runs on the little cores and leaves the "
 "big ones to the emulation."
-msgstr "Sur une puce big.LITTLE, le dessin tourne sur les petits cœurs et laisse les gros à l'émulation."
+msgstr ""
+"Sur une puce big.LITTLE, le dessin tourne sur les petits cœurs et laisse les "
+"gros à l'émulation."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -966,7 +1012,9 @@ msgstr "Puces big.LITTLE, avec le second thread."
 msgid ""
 "Model 3 builds each frame on a second thread while the next one is emulated; "
 "shown a frame later."
-msgstr "Le Model 3 prépare chaque image sur un second thread pendant que la suivante est émulée ; affichée une image plus tard."
+msgstr ""
+"Le Model 3 prépare chaque image sur un second thread pendant que la suivante "
+"est émulée ; affichée une image plus tard."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -990,7 +1038,11 @@ msgid ""
 "loads with the one it was made with. Mednafen's is being brought over (SCSP."
 "md): slots, FM and the effects DSP are in; it is still being compared game "
 "by game."
-msgstr "L'émulation de la puce son des Model 2A/2B/2C. Une sauvegarde d'état ne se charge qu'avec celle qui l'a faite. Celle de Mednafen est en cours de portage (SCSP.md) : les voix, la FM et le DSP d'effets sont là ; elle est encore comparée jeu par jeu."
+msgstr ""
+"L'émulation de la puce son des Model 2A/2B/2C. Une sauvegarde d'état ne se "
+"charge qu'avec celle qui l'a faite. Celle de Mednafen est en cours de "
+"portage (SCSP.md) : les voix, la FM et le DSP d'effets sont là ; elle est "
+"encore comparée jeu par jeu."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1025,7 +1077,12 @@ msgid ""
 "second. Surround opens the output with four channels and plays the rear pair "
 "on your rear speakers. Stereo folds them into the front pair. Other games "
 "are stereo either way."
-msgstr "Scud Race, Daytona USA 2, Sega Rally 2 et The Lost World ont quatre haut-parleurs : une paire avant sur la première puce son et une paire arrière sur la seconde. Surround ouvre la sortie en quatre canaux et joue la paire arrière sur vos enceintes arrière. Stéréo les ramène sur la paire avant. Les autres jeux sont en stéréo dans tous les cas."
+msgstr ""
+"Scud Race, Daytona USA 2, Sega Rally 2 et The Lost World ont quatre haut-"
+"parleurs : une paire avant sur la première puce son et une paire arrière sur "
+"la seconde. Surround ouvre la sortie en quatre canaux et joue la paire "
+"arrière sur vos enceintes arrière. Stéréo les ramène sur la paire avant. Les "
+"autres jeux sont en stéréo dans tous les cas."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1042,7 +1099,9 @@ msgstr "Haut-parleurs"
 msgid ""
 "Your output device has %d channels, so the rear pair is folded into the "
 "front until a surround device is the default."
-msgstr "Votre périphérique de sortie a %d canaux : la paire arrière est ramenée à l'avant tant qu'un périphérique surround n'est pas celui par défaut."
+msgstr ""
+"Votre périphérique de sortie a %d canaux : la paire arrière est ramenée à "
+"l'avant tant qu'un périphérique surround n'est pas celui par défaut."
 
 #: src/osd/gui.cpp
 #, c-format
@@ -1056,11 +1115,42 @@ msgstr "Volume"
 
 #: src/osd/gui.cpp
 #, no-c-format
+msgid "Model 1 volume"
+msgstr "Volume Model 1"
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Model 2 volume"
+msgstr "Volume Model 2"
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Model 3 volume"
+msgstr "Volume Model 3"
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"Every game of this platform louder or quieter, over its per-game volume: the "
+"sound boards do not all output the same level, and a cabinet's games may "
+"play quieter than its front end. Above 100% loud sounds can clip."
+msgstr "Tous les jeux de cette plateforme plus forts ou plus faibles, en plus de leur volume par jeu : les cartes son ne sortent pas toutes le même niveau, et les jeux d'une borne peuvent sonner moins fort que son front-end. Au-dessus de 100 %, les sons forts peuvent saturer."
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Its games, over their own level."
+msgstr "Ses jeux, en plus de leur propre niveau."
+
+#: src/osd/gui.cpp
+#, no-c-format
 msgid ""
 "Only for games with a separate music board: Star Wars Arcade, Sega Touring "
 "Car Championship, Top Skater and the Model 3 games with a DSB. Sound effects "
 "stay as they are."
-msgstr "Seulement pour les jeux à carte musique séparée : Star Wars Arcade, Sega Touring Car Championship, Top Skater et les jeux Model 3 à DSB. Les bruitages ne changent pas."
+msgstr ""
+"Seulement pour les jeux à carte musique séparée : Star Wars Arcade, Sega "
+"Touring Car Championship, Top Skater et les jeux Model 3 à DSB. Les "
+"bruitages ne changent pas."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1083,7 +1173,11 @@ msgid ""
 "Raise or lower a game's volume from its default level. One slider covers "
 "every revision of a game. Off plays every game at its default, whatever the "
 "sliders say. Above 100% loud effects can clip."
-msgstr "Monte ou baisse le volume d'un jeu par rapport à son niveau par défaut. Un curseur couvre toutes les versions d'un jeu. Coupé, chaque jeu joue à son niveau par défaut, quels que soient les curseurs. Au-dessus de 100 %, les sons forts peuvent saturer."
+msgstr ""
+"Monte ou baisse le volume d'un jeu par rapport à son niveau par défaut. Un "
+"curseur couvre toutes les versions d'un jeu. Coupé, chaque jeu joue à son "
+"niveau par défaut, quels que soient les curseurs. Au-dessus de 100 %, les "
+"sons forts peuvent saturer."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1155,7 +1249,9 @@ msgstr "Tant qu'elle est enfoncée."
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Held: runs the game backwards. Needs Rewind on, on the System page."
-msgstr "Enfoncée : fait tourner le jeu à l'envers. Il faut activer le retour arrière, page Système."
+msgstr ""
+"Enfoncée : fait tourner le jeu à l'envers. Il faut activer le retour "
+"arrière, page Système."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1252,7 +1348,9 @@ msgstr "Par défaut"
 msgid ""
 "Click a key, then press the new one. Escape cancels. A key a game also uses "
 "does both."
-msgstr "Cliquez sur une touche, puis appuyez sur la nouvelle. Échap annule. Une touche qu'un jeu utilise aussi fait les deux."
+msgstr ""
+"Cliquez sur une touche, puis appuyez sur la nouvelle. Échap annule. Une "
+"touche qu'un jeu utilise aussi fait les deux."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1260,7 +1358,10 @@ msgid ""
 "Hold Guide and press a button for the menu, save, load, rewind and the rest; "
 "the Input page lists them. Off for a host that maps the hotkeys itself, such "
 "as Batocera."
-msgstr "Maintenez Guide et appuyez sur un bouton pour le menu, sauvegarder, charger, revenir en arrière, etc. ; la page Entrées les liste. Coupé pour un système qui gère lui-même les raccourcis, comme Batocera."
+msgstr ""
+"Maintenez Guide et appuyez sur un bouton pour le menu, sauvegarder, charger, "
+"revenir en arrière, etc. ; la page Entrées les liste. Coupé pour un système "
+"qui gère lui-même les raccourcis, comme Batocera."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1270,7 +1371,9 @@ msgstr "Raccourcis du bouton Guide"
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Guide held with a button: menu, save, load, rewind..."
-msgstr "Guide maintenu avec un bouton : menu, sauvegarde, chargement, retour arrière..."
+msgstr ""
+"Guide maintenu avec un bouton : menu, sauvegarde, chargement, retour "
+"arrière..."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1283,7 +1386,10 @@ msgid ""
 "Race linked with other machines on the same LAN running the same title (Sega "
 "Rally, Daytona, Super GT 24h, Indy 500, ...). Off keeps this cabinet "
 "standalone."
-msgstr "Courir en link avec d'autres machines du même réseau local qui font tourner le même jeu (Sega Rally, Daytona, Super GT 24h, Indy 500...). Coupé, cette borne reste seule."
+msgstr ""
+"Courir en link avec d'autres machines du même réseau local qui font tourner "
+"le même jeu (Sega Rally, Daytona, Super GT 24h, Indy 500...). Coupé, cette "
+"borne reste seule."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1312,7 +1418,12 @@ msgid ""
 "(UDP). Buffered: as Supermodel, every cabinet's data exchanged at the end of "
 "each frame (TCP), the cabinets numbered in the ring's order. Every cabinet "
 "of a ring needs the same."
-msgstr "D'origine : l'anneau de MAME, les trames de chaque borne envoyées à son retour vertical (UDP). Tamponné : comme Supermodel, les données de toutes les bornes échangées à la fin de chaque image (TCP), les bornes numérotées dans l'ordre de l'anneau. Toutes les bornes d'un anneau doivent avoir le même."
+msgstr ""
+"D'origine : l'anneau de MAME, les trames de chaque borne envoyées à son "
+"retour vertical (UDP). Tamponné : comme Supermodel, les données de toutes "
+"les bornes échangées à la fin de chaque image (TCP), les bornes numérotées "
+"dans l'ordre de l'anneau. Toutes les bornes d'un anneau doivent avoir le "
+"même."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1330,7 +1441,11 @@ msgid ""
 "The comms board is a ring: each cabinet listens on its own address and sends "
 "to the next. For two machines, point each at the other. The master/slave "
 "role is chosen in the game's own test menu, not here."
-msgstr "La carte de communication forme un anneau : chaque borne écoute sur sa propre adresse et envoie à la suivante. Pour deux machines, faites pointer chacune vers l'autre. Le rôle maître/esclave se choisit dans le menu de test du jeu, pas ici."
+msgstr ""
+"La carte de communication forme un anneau : chaque borne écoute sur sa "
+"propre adresse et envoie à la suivante. Pour deux machines, faites pointer "
+"chacune vers l'autre. Le rôle maître/esclave se choisit dans le menu de test "
+"du jeu, pas ici."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1342,7 +1457,9 @@ msgstr "Cette borne"
 msgid ""
 "This machine's address on the cabinet LAN. Blank listens on every interface. "
 "Detect fills it from the primary network adapter."
-msgstr "L'adresse de cette machine sur le réseau des bornes. Vide, elle écoute sur toutes les interfaces. Détecter la remplit depuis la carte réseau principale."
+msgstr ""
+"L'adresse de cette machine sur le réseau des bornes. Vide, elle écoute sur "
+"toutes les interfaces. Détecter la remplit depuis la carte réseau principale."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1374,7 +1491,9 @@ msgstr "Port d'écoute"
 msgid ""
 "Where this cabinet sits in the ring, from 0. For your own bookkeeping; the "
 "game negotiates the real link id from the ring."
-msgstr "La place de cette borne dans l'anneau, à partir de 0. Pour votre propre suivi ; le jeu négocie le vrai numéro de link sur l'anneau."
+msgstr ""
+"La place de cette borne dans l'anneau, à partir de 0. Pour votre propre "
+"suivi ; le jeu négocie le vrai numéro de link sur l'anneau."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1387,7 +1506,11 @@ msgid ""
 "Model 3 only. How many frames late the other cabinets' data is read. Raise "
 "it if a race over Wi-Fi stutters; lower it on a wired LAN. Each frame shows "
 "the other cars 1/60 s later."
-msgstr "Model 3 uniquement. Le nombre d'images de retard avec lequel les données des autres bornes sont lues. Augmentez-le si une course en Wi-Fi saccade ; baissez-le sur un réseau filaire. Chaque image montre les autres voitures 1/60 s plus tard."
+msgstr ""
+"Model 3 uniquement. Le nombre d'images de retard avec lequel les données des "
+"autres bornes sont lues. Augmentez-le si une course en Wi-Fi saccade ; "
+"baissez-le sur un réseau filaire. Chaque image montre les autres voitures "
+"1/60 s plus tard."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1409,7 +1532,9 @@ msgstr "Borne suivante dans l'anneau"
 msgid ""
 "The cabinet this one sends to. For two machines, the other machine's IP. "
 "Blank means this cabinet does not forward (the tail of a chain)."
-msgstr "La borne à qui celle-ci envoie. Pour deux machines, l'IP de l'autre. Vide : cette borne ne relaie pas (le bout d'une chaîne)."
+msgstr ""
+"La borne à qui celle-ci envoie. Pour deux machines, l'IP de l'autre. Vide : "
+"cette borne ne relaie pas (le bout d'une chaîne)."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1466,7 +1591,9 @@ msgstr "Pas encore de connexion de la borne précédente (port %u, TCP)."
 msgid ""
 "Is the game running there with the buffered link mode, and do the firewalls "
 "let TCP in on these ports?"
-msgstr "Le jeu tourne-t-il là-bas en mode de link tamponné, et les pare-feu laissent-ils entrer le TCP sur ces ports ?"
+msgstr ""
+"Le jeu tourne-t-il là-bas en mode de link tamponné, et les pare-feu laissent-"
+"ils entrer le TCP sur ces ports ?"
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1478,12 +1605,16 @@ msgstr "Sorties de la borne"
 msgid ""
 "Send lamps, gun recoil and drive-board output to MAMEHooker, Hook Of The "
 "Reaper and similar tools, using MAME's network output protocol."
-msgstr "Envoie les lampes, le recul des pistolets et la carte de direction à MAMEHooker, Hook Of The Reaper et outils semblables, avec le protocole de sorties réseau de MAME."
+msgstr ""
+"Envoie les lampes, le recul des pistolets et la carte de direction à "
+"MAMEHooker, Hook Of The Reaper et outils semblables, avec le protocole de "
+"sorties réseau de MAME."
 
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Lamps and drive-board bytes, as MAME sends them."
-msgstr "Les lampes et les octets de la carte de direction, comme MAME les envoie."
+msgstr ""
+"Les lampes et les octets de la carte de direction, comme MAME les envoie."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1506,7 +1637,10 @@ msgid ""
 "When a game starts, announces it and the outputs port once to tools on this "
 "machine that wait for it, as Supermodel does (8001, which BackForceFeeder "
 "listens on). 0 turns it off."
-msgstr "Au lancement d'un jeu, l'annonce une fois, avec le port des sorties, aux outils de cette machine qui l'attendent, comme Supermodel (8001, qu'écoute BackForceFeeder). 0 le coupe."
+msgstr ""
+"Au lancement d'un jeu, l'annonce une fois, avec le port des sorties, aux "
+"outils de cette machine qui l'attendent, comme Supermodel (8001, qu'écoute "
+"BackForceFeeder). 0 le coupe."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1523,7 +1657,9 @@ msgstr "Port d'annonce (UDP)"
 msgid ""
 "The same outputs over MAME's Windows message protocol, for tools that hook "
 "MAME that way."
-msgstr "Les mêmes sorties par le protocole de messages Windows de MAME, pour les outils qui se branchent sur MAME de cette façon."
+msgstr ""
+"Les mêmes sorties par le protocole de messages Windows de MAME, pour les "
+"outils qui se branchent sur MAME de cette façon."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1606,7 +1742,10 @@ msgid ""
 "One zip or 7z per game, named as in MAME. A game launched by name is loaded "
 "as <name>.zip or <name>.7z from its system's folder; Model 1 and Model 3 "
 "fall back to the Model 2 folder."
-msgstr "Un zip ou 7z par jeu, nommé comme dans MAME. Un jeu lancé par son nom est chargé en <nom>.zip ou <nom>.7z depuis le dossier de son système ; le Model 1 et le Model 3 se rabattent sur le dossier Model 2."
+msgstr ""
+"Un zip ou 7z par jeu, nommé comme dans MAME. Un jeu lancé par son nom est "
+"chargé en <nom>.zip ou <nom>.7z depuis le dossier de son système ; le Model "
+"1 et le Model 3 se rabattent sur le dossier Model 2."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1638,7 +1777,9 @@ msgstr "Un zip ou 7z par jeu, nommé comme dans MAME."
 msgid ""
 "Where the Model 2 ROM archives live, and any Model 1 or Model 3 archives "
 "kept with them."
-msgstr "Où sont les archives ROM Model 2, et les archives Model 1 ou Model 3 rangées avec elles."
+msgstr ""
+"Où sont les archives ROM Model 2, et les archives Model 1 ou Model 3 rangées "
+"avec elles."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1675,7 +1816,9 @@ msgstr "Sauvegardes"
 msgid ""
 "Battery-backed saves: per-game NVRAM (.nv) and EEPROM (.eeprom) images, high "
 "scores and operator settings."
-msgstr "Les sauvegardes sur pile : images NVRAM (.nv) et EEPROM (.eeprom) de chaque jeu, meilleurs scores et réglages de l'exploitant."
+msgstr ""
+"Les sauvegardes sur pile : images NVRAM (.nv) et EEPROM (.eeprom) de chaque "
+"jeu, meilleurs scores et réglages de l'exploitant."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1697,7 +1840,9 @@ msgstr "Bezels"
 msgid ""
 "Bezel images: <game>.png, the parent set's, or default.png. Empty means a "
 "bezels folder beside keisho.ini."
-msgstr "Images d'habillage : <jeu>.png, celle du jeu parent, ou default.png. Vide : un dossier bezels à côté de keisho.ini."
+msgstr ""
+"Images d'habillage : <jeu>.png, celle du jeu parent, ou default.png. Vide : "
+"un dossier bezels à côté de keisho.ini."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1715,7 +1860,10 @@ msgid ""
 "Crosshair images: <game>-p1.png (-p2 for player 2) or <game>.png for both, "
 "then the parent set's, then default. Without one the built-in crosshair is "
 "drawn. Empty means a crosshairs folder beside keisho.ini."
-msgstr "Images de viseur : <jeu>-p1.png (-p2 pour le joueur 2) ou <jeu>.png pour les deux, puis celles du jeu parent, puis default. Sans image, le viseur intégré est dessiné. Vide : un dossier crosshairs à côté de keisho.ini."
+msgstr ""
+"Images de viseur : <jeu>-p1.png (-p2 pour le joueur 2) ou <jeu>.png pour les "
+"deux, puis celles du jeu parent, puis default. Sans image, le viseur intégré "
+"est dessiné. Vide : un dossier crosshairs à côté de keisho.ini."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1728,7 +1876,10 @@ msgid ""
 "Let the game list fetch box art and descriptions from ArcadeDB over the "
 "network. Off keeps Keisho offline: the list still launches every game, with "
 "plain tiles."
-msgstr "Laisse la liste des jeux télécharger jaquettes et descriptions depuis ArcadeDB. Coupé, Keisho reste hors ligne : la liste lance toujours tous les jeux, avec des vignettes simples."
+msgstr ""
+"Laisse la liste des jeux télécharger jaquettes et descriptions depuis "
+"ArcadeDB. Coupé, Keisho reste hors ligne : la liste lance toujours tous les "
+"jeux, avec des vignettes simples."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1748,7 +1899,9 @@ msgstr "Fichiers de Keisho"
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Where keisho.ini is read from and saved to. Set with --config <dir>."
-msgstr "D'où keisho.ini est lu et où il est enregistré. Se règle avec --config <dossier>."
+msgstr ""
+"D'où keisho.ini est lu et où il est enregistré. Se règle avec --config "
+"<dossier>."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1765,7 +1918,9 @@ msgstr "Enregistrer pour ce jeu"
 msgid ""
 "These settings in %s, beside the common file, read instead of it for this "
 "game from now on."
-msgstr "Ces réglages dans %s, à côté du fichier commun, lu à sa place pour ce jeu désormais."
+msgstr ""
+"Ces réglages dans %s, à côté du fichier commun, lu à sa place pour ce jeu "
+"désormais."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1866,7 +2021,10 @@ msgstr "Jeu"
 msgid ""
 "Wheels and gamepads keep working while the window is not in front. Keyboard "
 "and mouse still need the window in front."
-msgstr "Les volants et les manettes restent actifs quand la fenêtre n'est pas au premier plan. Le clavier et la souris ont toujours besoin de la fenêtre au premier plan."
+msgstr ""
+"Les volants et les manettes restent actifs quand la fenêtre n'est pas au "
+"premier plan. Le clavier et la souris ont toujours besoin de la fenêtre au "
+"premier plan."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1884,7 +2042,10 @@ msgid ""
 "Keeps the last stretch of play in memory. Hold the rewind key and the game "
 "runs backwards through it at double speed; let go and play carries on from "
 "there. Taking the snapshots costs a little speed."
-msgstr "Garde en mémoire les derniers instants de jeu. Maintenez la touche de retour arrière et le jeu les remonte à double vitesse ; relâchez et la partie reprend de là. Les instantanés coûtent un peu de vitesse."
+msgstr ""
+"Garde en mémoire les derniers instants de jeu. Maintenez la touche de retour "
+"arrière et le jeu les remonte à double vitesse ; relâchez et la partie "
+"reprend de là. Les instantanés coûtent un peu de vitesse."
 
 #: src/osd/gui.cpp
 #, c-format
@@ -1899,14 +2060,18 @@ msgstr "Aucune touche n'y est affectée : voir la page Raccourcis."
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Keep recent play in memory to run back through."
-msgstr "Garder les derniers instants de jeu en mémoire pour revenir en arrière."
+msgstr ""
+"Garder les derniers instants de jeu en mémoire pour revenir en arrière."
 
 #: src/osd/gui.cpp
 #, no-c-format
 msgid ""
 "RAM set aside for the history, not disk. Snapshots are stored as what "
 "changed, so 128 MiB holds about half a minute of most games."
-msgstr "La mémoire vive réservée à l'historique, pas le disque. Les instantanés ne gardent que ce qui change : 128 Mio tiennent environ une demi-minute pour la plupart des jeux."
+msgstr ""
+"La mémoire vive réservée à l'historique, pas le disque. Les instantanés ne "
+"gardent que ce qui change : 128 Mio tiennent environ une demi-minute pour la "
+"plupart des jeux."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -1941,7 +2106,9 @@ msgstr "Copyright"
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "GPL-3.0-or-later with additional terms; see LICENSE and NOTICE."
-msgstr "GPL-3.0 ou ultérieure, avec des conditions supplémentaires ; voir LICENSE et NOTICE."
+msgstr ""
+"GPL-3.0 ou ultérieure, avec des conditions supplémentaires ; voir LICENSE et "
+"NOTICE."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2357,7 +2524,10 @@ msgid ""
 "Every game uses the default layout until it is given one of its own. Pick a "
 "game, change a binding, and the game keeps the change. A game shows only the "
 "controls its cabinet has."
-msgstr "Chaque jeu utilise la disposition par défaut jusqu'à ce qu'il ait la sienne. Choisissez un jeu, changez une affectation, et le jeu garde le changement. Un jeu ne montre que les commandes de sa borne."
+msgstr ""
+"Chaque jeu utilise la disposition par défaut jusqu'à ce qu'il ait la sienne. "
+"Choisissez un jeu, changez une affectation, et le jeu garde le changement. "
+"Un jeu ne montre que les commandes de sa borne."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2401,7 +2571,11 @@ msgid ""
 "Gamepad shows the pad with every binding. Cabinet shows the game's controls "
 "as the cabinet has them, each with what the pad does for it. Shortcuts lists "
 "what Guide held with another button does."
-msgstr "Manette montre la manette avec toutes ses affectations. Borne montre les commandes du jeu telles que la borne les a, chacune avec ce que fait la manette pour elle. Raccourcis liste ce que fait Guide maintenu avec un autre bouton."
+msgstr ""
+"Manette montre la manette avec toutes ses affectations. Borne montre les "
+"commandes du jeu telles que la borne les a, chacune avec ce que fait la "
+"manette pour elle. Raccourcis liste ce que fait Guide maintenu avec un autre "
+"bouton."
 
 #: src/osd/gui.cpp
 #, c-format
@@ -2469,7 +2643,11 @@ msgid ""
 "Map all asks for each control of the cabinet in turn: press the pad input "
 "for it, or wait and it moves on. Show unused adds the slots this cabinet has "
 "no control for, to bind them anyway."
-msgstr "Tout affecter demande chaque commande de la borne à tour de rôle : appuyez sur l'entrée de la manette pour elle, ou attendez et il passe à la suivante. Afficher les inutilisés ajoute les emplacements sans commande sur cette borne, pour les affecter quand même."
+msgstr ""
+"Tout affecter demande chaque commande de la borne à tour de rôle : appuyez "
+"sur l'entrée de la manette pour elle, ou attendez et il passe à la suivante. "
+"Afficher les inutilisés ajoute les emplacements sans commande sur cette "
+"borne, pour les affecter quand même."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2481,13 +2659,17 @@ msgstr "Disposition"
 msgid ""
 "Click, then press each of its inputs in turn. Right-click or Delete clears "
 "them."
-msgstr "Cliquez, puis appuyez sur chacune de ses entrées à tour de rôle. Clic droit ou Suppr les efface."
+msgstr ""
+"Cliquez, puis appuyez sur chacune de ses entrées à tour de rôle. Clic droit "
+"ou Suppr les efface."
 
 #: src/osd/gui.cpp
 #, no-c-format
 msgid ""
 "Click, then press the pad input for it. Right-click or Delete clears it."
-msgstr "Cliquez, puis appuyez sur l'entrée de la manette. Clic droit ou Suppr l'efface."
+msgstr ""
+"Cliquez, puis appuyez sur l'entrée de la manette. Clic droit ou Suppr "
+"l'efface."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2499,21 +2681,27 @@ msgstr "Cliquez, puis poussez un stick. Clic droit pour revenir au défaut."
 msgid ""
 "Click, then move a stick the way that should read as up. Right-click for the "
 "default."
-msgstr "Cliquez, puis bougez un stick dans le sens qui doit valoir le haut. Clic droit pour le défaut."
+msgstr ""
+"Cliquez, puis bougez un stick dans le sens qui doit valoir le haut. Clic "
+"droit pour le défaut."
 
 #: src/osd/gui.cpp
 #, no-c-format
 msgid ""
 "Click, then pull the trigger, push a stick or press a button. Right-click "
 "for the default."
-msgstr "Cliquez, puis tirez la gâchette, poussez un stick ou appuyez sur un bouton. Clic droit pour le défaut."
+msgstr ""
+"Cliquez, puis tirez la gâchette, poussez un stick ou appuyez sur un bouton. "
+"Clic droit pour le défaut."
 
 #: src/osd/gui.cpp
 #, no-c-format
 msgid ""
 "Click, then press a button or pull a trigger. Right-click to unbind. A key "
 "works too, and leaves its default role."
-msgstr "Cliquez, puis appuyez sur un bouton ou tirez une gâchette. Clic droit pour désaffecter. Une touche marche aussi, et quitte alors son rôle par défaut."
+msgstr ""
+"Cliquez, puis appuyez sur un bouton ou tirez une gâchette. Clic droit pour "
+"désaffecter. Une touche marche aussi, et quitte alors son rôle par défaut."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2619,8 +2807,14 @@ msgid_plural ""
 "Click a control or press Enter on it, then press the pad input for it. Right-"
 "click, Delete or X clears it. %d slots this cabinet has no control for are "
 "hidden: Show unused lists them."
-msgstr[0] "Cliquez sur une commande ou appuyez sur Entrée dessus, puis sur l'entrée de la manette. Clic droit, Suppr ou X l'efface. %d emplacement sans commande sur cette borne est masqué : Afficher les inutilisés le liste."
-msgstr[1] "Cliquez sur une commande ou appuyez sur Entrée dessus, puis sur l'entrée de la manette. Clic droit, Suppr ou X l'efface. %d emplacements sans commande sur cette borne sont masqués : Afficher les inutilisés les liste."
+msgstr[0] ""
+"Cliquez sur une commande ou appuyez sur Entrée dessus, puis sur l'entrée de "
+"la manette. Clic droit, Suppr ou X l'efface. %d emplacement sans commande "
+"sur cette borne est masqué : Afficher les inutilisés le liste."
+msgstr[1] ""
+"Cliquez sur une commande ou appuyez sur Entrée dessus, puis sur l'entrée de "
+"la manette. Clic droit, Suppr ou X l'efface. %d emplacements sans commande "
+"sur cette borne sont masqués : Afficher les inutilisés les liste."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2628,7 +2822,10 @@ msgid ""
 "Click a control or press Enter on it, then press the pad input for it. Right-"
 "click, Delete or X clears it. The left stick also moves; the shoulders also "
 "act as Button 3/4."
-msgstr "Cliquez sur une commande ou appuyez sur Entrée dessus, puis sur l'entrée de la manette. Clic droit, Suppr ou X l'efface. Le stick gauche déplace aussi ; les gâchettes hautes servent aussi de bouton 3/4."
+msgstr ""
+"Cliquez sur une commande ou appuyez sur Entrée dessus, puis sur l'entrée de "
+"la manette. Clic droit, Suppr ou X l'efface. Le stick gauche déplace aussi ; "
+"les gâchettes hautes servent aussi de bouton 3/4."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2641,7 +2838,10 @@ msgid ""
 "Stick travel about centre that reads as centre. Let go of the stick and "
 "raise this until the marker below sits inside the shaded zone. Also applies "
 "to stick aiming."
-msgstr "La course du stick autour du centre qui compte comme le centre. Lâchez le stick et augmentez ceci jusqu'à ce que le repère ci-dessous soit dans la zone grisée. S'applique aussi à la visée au stick."
+msgstr ""
+"La course du stick autour du centre qui compte comme le centre. Lâchez le "
+"stick et augmentez ceci jusqu'à ce que le repère ci-dessous soit dans la "
+"zone grisée. S'applique aussi à la visée au stick."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2664,7 +2864,10 @@ msgid ""
 "Response of a stick's travel past its deadzone. Full deflection is always "
 "full lock; under 100% the middle of the travel does less, over 100% it does "
 "more."
-msgstr "La réponse de la course du stick au-delà de la zone morte. À fond, c'est toujours le braquage maximum ; sous 100 % le milieu de la course agit moins, au-dessus il agit plus."
+msgstr ""
+"La réponse de la course du stick au-delà de la zone morte. À fond, c'est "
+"toujours le braquage maximum ; sous 100 % le milieu de la course agit moins, "
+"au-dessus il agit plus."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2680,7 +2883,9 @@ msgstr "Vibration"
 #, no-c-format
 msgid ""
 "Vibrates on the game's impacts in driving games. Other games stay quiet."
-msgstr "Vibre sur les chocs du jeu dans les jeux de course. Les autres jeux restent calmes."
+msgstr ""
+"Vibre sur les chocs du jeu dans les jeux de course. Les autres jeux restent "
+"calmes."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2697,7 +2902,9 @@ msgstr "Intensité des vibrations"
 msgid ""
 "An added vibration that grows as you steer. It is not from the game. Turn it "
 "off to feel only the game's impacts."
-msgstr "Une vibration ajoutée qui croît quand vous braquez. Elle ne vient pas du jeu. Coupez-la pour ne sentir que les chocs du jeu."
+msgstr ""
+"Une vibration ajoutée qui croît quand vous braquez. Elle ne vient pas du "
+"jeu. Coupez-la pour ne sentir que les chocs du jeu."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2736,7 +2943,12 @@ msgid ""
 "looks like a wheel. Devices sharing a name (a base's wheel, pedals and "
 "shifter) are numbered #2, #3... in the order the system lists them. While "
 "the one chosen is not connected, Automatic reads."
-msgstr "Le périphérique d'où sont lus la direction et les pédales. Automatique : le premier qui ressemble à un volant. Les périphériques de même nom (volant, pédalier et levier d'une même base) sont numérotés #2, #3... dans l'ordre où le système les liste. Tant que celui choisi n'est pas branché, Automatique est utilisé."
+msgstr ""
+"Le périphérique d'où sont lus la direction et les pédales. Automatique : le "
+"premier qui ressemble à un volant. Les périphériques de même nom (volant, "
+"pédalier et levier d'une même base) sont numérotés #2, #3... dans l'ordre où "
+"le système les liste. Tant que celui choisi n'est pas branché, Automatique "
+"est utilisé."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2748,7 +2960,10 @@ msgstr "Dispositif du volant"
 msgid ""
 "Wheel force on driving games: centring and cornering forces decoded from the "
 "game's own drive-board commands, plus an impact jolt when you hit something."
-msgstr "La force du volant dans les jeux de course : forces de rappel et de virage décodées des commandes de la carte de direction du jeu, plus un à-coup quand vous percutez quelque chose."
+msgstr ""
+"La force du volant dans les jeux de course : forces de rappel et de virage "
+"décodées des commandes de la carte de direction du jeu, plus un à-coup quand "
+"vous percutez quelque chose."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2758,7 +2973,8 @@ msgstr "Retour de force"
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "The drive board's forces, on a wheel that can make them."
-msgstr "Les forces de la carte de direction, sur un volant qui sait les produire."
+msgstr ""
+"Les forces de la carte de direction, sur un volant qui sait les produire."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2769,7 +2985,13 @@ msgid ""
 "Automatic plays them. Takes effect at once; kept by its name. Devices "
 "sharing a name (a base's wheel, pedals and shifter) are numbered #2, #3... "
 "in the order Windows lists them."
-msgstr "Automatique : le volant d'où est lue la direction. Un périphérique choisi ici reçoit seul les forces, d'où que vienne la direction : lue sur vJoy et ressentie sur un volant, ou l'inverse. Tant qu'il n'est pas branché, Automatique les joue. Prend effet tout de suite ; mémorisé par son nom. Les périphériques de même nom (volant, pédalier et levier d'une même base) sont numérotés #2, #3... dans l'ordre où Windows les liste."
+msgstr ""
+"Automatique : le volant d'où est lue la direction. Un périphérique choisi "
+"ici reçoit seul les forces, d'où que vienne la direction : lue sur vJoy et "
+"ressentie sur un volant, ou l'inverse. Tant qu'il n'est pas branché, "
+"Automatique les joue. Prend effet tout de suite ; mémorisé par son nom. Les "
+"périphériques de même nom (volant, pédalier et levier d'une même base) sont "
+"numérotés #2, #3... dans l'ordre où Windows les liste."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2782,8 +3004,13 @@ msgid ""
 "A gain on every force of the drive board. At 100%, the board's full power "
 "(63) gives the wheel's full force, every force in proportion. 200% doubles "
 "every force: those above half the board's power (32, Sega Rally's strongest "
-"torque) then saturate."
-msgstr "Un gain sur chaque force de la carte de direction. À 100 %, la pleine puissance de la carte (63) donne la pleine force du volant, chaque force en proportion. 200 % double chaque force : celles au-dessus de la moitié de la puissance de la carte (32, le couple le plus fort de Sega Rally) saturent alors."
+"torque) then saturate; 300% triples them."
+msgstr ""
+"Un gain sur chaque force de la carte de direction. À 100 %, la pleine "
+"puissance de la carte (63) donne la pleine force du volant, chaque force en "
+"proportion. 200 % double chaque force : celles au-dessus de la moitié de la "
+"puissance de la carte (32, le couple le plus fort de Sega Rally) saturent "
+"alors ; 300 % les triple."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2797,7 +3024,11 @@ msgid ""
 "very light, it brings the wheel back and is barely felt when held against. A "
 "share of the resistance above. The other games' cabinets drive the wheel "
 "with no spring, and ignore this setting."
-msgstr "Le ressort de rappel des bornes Sega Rally Championship et Daytona USA : très léger, il ramène le volant et se sent à peine quand on le retient. Une part de la résistance ci-dessus. Les bornes des autres jeux entraînent le volant sans ressort, et ignorent ce réglage."
+msgstr ""
+"Le ressort de rappel des bornes Sega Rally Championship et Daytona USA : "
+"très léger, il ramène le volant et se sent à peine quand on le retient. Une "
+"part de la résistance ci-dessus. Les bornes des autres jeux entraînent le "
+"volant sans ressort, et ignorent ce réglage."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2817,7 +3048,12 @@ msgid ""
 "every torque. Daytona USA: switches 1-3, 4 times that. Indy 500, Touring "
 "Car, Over Rev, Super GT 24h: switches 1-1 to 1-3, 0 to 7 added to every "
 "force."
-msgstr "La force moteur réglée sur les DIP switches de la carte de direction, les switches ON comptés en binaire : 0 = tous OFF. Sega Rally : switches 1-3, 0 à 7 ajouté à chaque couple. Daytona USA : switches 1-3, 4 fois plus. Indy 500, Touring Car, Over Rev, Super GT 24h : switches 1-1 à 1-3, 0 à 7 ajouté à chaque force."
+msgstr ""
+"La force moteur réglée sur les DIP switches de la carte de direction, les "
+"switches ON comptés en binaire : 0 = tous OFF. Sega Rally : switches 1-3, 0 "
+"à 7 ajouté à chaque couple. Daytona USA : switches 1-3, 4 fois plus. Indy "
+"500, Touring Car, Over Rev, Super GT 24h : switches 1-1 à 1-3, 0 à 7 ajouté "
+"à chaque force."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2834,7 +3070,9 @@ msgstr "Le réglage de l'exploitant, de 0 à 7."
 msgid ""
 "For a wheel whose driver pushes the wrong way: it pulls away from the centre "
 "instead of bringing it back, and the game's forces go the opposite way."
-msgstr "Pour un volant dont le pilote pousse dans le mauvais sens : il s'écarte du centre au lieu d'y revenir, et les forces du jeu partent à l'opposé."
+msgstr ""
+"Pour un volant dont le pilote pousse dans le mauvais sens : il s'écarte du "
+"centre au lieu d'y revenir, et les forces du jeu partent à l'opposé."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2846,7 +3084,9 @@ msgstr "Inverser le retour de force"
 msgid ""
 "Vibrates on the game's impacts, for wheels without force feedback. It never "
 "runs alongside force feedback."
-msgstr "Vibre sur les chocs du jeu, pour les volants sans retour de force. Ne fonctionne jamais en même temps que le retour de force."
+msgstr ""
+"Vibre sur les chocs du jeu, pour les volants sans retour de force. Ne "
+"fonctionne jamais en même temps que le retour de force."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2858,7 +3098,9 @@ msgstr "Pour les volants sans retour de force."
 msgid ""
 "An added vibration that grows with the throttle. It is not from the game. "
 "Turn it off to feel only the game's force feedback."
-msgstr "Une vibration ajoutée qui croît avec l'accélérateur. Elle ne vient pas du jeu. Coupez-la pour ne sentir que le retour de force du jeu."
+msgstr ""
+"Une vibration ajoutée qui croît avec l'accélérateur. Elle ne vient pas du "
+"jeu. Coupez-la pour ne sentir que le retour de force du jeu."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2875,7 +3117,10 @@ msgstr "Croît avec l'accélérateur ; ne vient pas du jeu."
 msgid ""
 "Set this to your wheel's own rotation range. The lock angle below is mapped "
 "onto it, so matching your wheel gives arcade-like response."
-msgstr "Réglez ceci sur la rotation de votre volant. L'angle de braquage ci-dessous y est rapporté : faire correspondre votre volant donne une réponse proche de la borne."
+msgstr ""
+"Réglez ceci sur la rotation de votre volant. L'angle de braquage ci-dessous "
+"y est rapporté : faire correspondre votre volant donne une réponse proche de "
+"la borne."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2892,7 +3137,9 @@ msgstr "La rotation de votre volant, en degrés."
 msgid ""
 "How far to physically turn for full game lock (total, so half each side of "
 "centre). Lower is more sensitive."
-msgstr "De combien tourner pour le braquage maximum du jeu (au total, donc la moitié de chaque côté du centre). Plus bas est plus sensible."
+msgstr ""
+"De combien tourner pour le braquage maximum du jeu (au total, donc la moitié "
+"de chaque côté du centre). Plus bas est plus sensible."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2910,7 +3157,10 @@ msgid ""
 "Wheel travel about centre that reads as centre. Most wheels want none; a "
 "little covers one whose centre wanders. The bar below shows the wheel now "
 "against the shaded zone."
-msgstr "La course du volant autour du centre qui compte comme le centre. La plupart des volants n'en veulent pas ; un peu compense un centre qui dérive. La barre ci-dessous montre le volant maintenant face à la zone grisée."
+msgstr ""
+"La course du volant autour du centre qui compte comme le centre. La plupart "
+"des volants n'en veulent pas ; un peu compense un centre qui dérive. La "
+"barre ci-dessous montre le volant maintenant face à la zone grisée."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2937,7 +3187,9 @@ msgstr "Axes"
 msgid ""
 "Auto-detected. Calibrate one if steering or a pedal is wrong: click its "
 "value, then operate that control."
-msgstr "Détectés automatiquement. Calibrez-en un si la direction ou une pédale est fausse : cliquez sur sa valeur, puis actionnez cette commande."
+msgstr ""
+"Détectés automatiquement. Calibrez-en un si la direction ou une pédale est "
+"fausse : cliquez sur sa valeur, puis actionnez cette commande."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2985,7 +3237,11 @@ msgid ""
 "Click a value, then press the wheel button for that control. A key can be "
 "bound as well: it then leaves its default role. The emulator's keys (Esc, F6 "
 "to F12, P, Tab, Backspace) cannot be."
-msgstr "Cliquez sur une valeur, puis appuyez sur le bouton du volant pour cette commande. Une touche peut aussi être affectée : elle quitte alors son rôle par défaut. Les touches de l'émulateur (Échap, F6 à F12, P, Tab, Retour arrière) ne le peuvent pas."
+msgstr ""
+"Cliquez sur une valeur, puis appuyez sur le bouton du volant pour cette "
+"commande. Une touche peut aussi être affectée : elle quitte alors son rôle "
+"par défaut. Les touches de l'émulateur (Échap, F6 à F12, P, Tab, Retour "
+"arrière) ne le peuvent pas."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3043,7 +3299,11 @@ msgid ""
 "With an H shifter bound to Gear 1..4: its lever in none of the gears is in "
 "neutral, as on the cabinet. Off, the last gear stays engaged until another "
 "is selected or Neutral is pressed."
-msgstr "Avec une boîte en H affectée aux rapports 1 à 4 : son levier hors de tout rapport est au point mort, comme sur la borne. Coupé, le dernier rapport reste engagé jusqu'à ce qu'un autre soit choisi ou que Point mort soit appuyé."
+msgstr ""
+"Avec une boîte en H affectée aux rapports 1 à 4 : son levier hors de tout "
+"rapport est au point mort, comme sur la borne. Coupé, le dernier rapport "
+"reste engagé jusqu'à ce qu'un autre soit choisi ou que Point mort soit "
+"appuyé."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3061,7 +3321,10 @@ msgid ""
 "Shift up / Shift down (and a gamepad's RB / LB) from one gear to another "
 "pass through neutral this long, as a lever crosses the gate's centre. 0 "
 "shifts straight."
-msgstr "Rapport sup. / Rapport inf. (et RB / LB d'une manette) passent par le point mort pendant ce temps d'un rapport à l'autre, comme un levier traverse le centre de la grille. 0 passe directement."
+msgstr ""
+"Rapport sup. / Rapport inf. (et RB / LB d'une manette) passent par le point "
+"mort pendant ce temps d'un rapport à l'autre, comme un levier traverse le "
+"centre de la grille. 0 passe directement."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3083,7 +3346,10 @@ msgstr "Activé"
 msgid ""
 "The aiming crosshair, with the mouse pointer hidden. Auto turns it on in a "
 "gun game; On hides the pointer in every game; Off never shows a crosshair."
-msgstr "Le viseur, avec le pointeur de la souris masqué. Auto l'active dans un jeu de tir ; Activé masque le pointeur dans tous les jeux ; Désactivé n'affiche jamais de viseur."
+msgstr ""
+"Le viseur, avec le pointeur de la souris masqué. Auto l'active dans un jeu "
+"de tir ; Activé masque le pointeur dans tous les jeux ; Désactivé n'affiche "
+"jamais de viseur."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3100,7 +3366,10 @@ msgstr "Mode pistolet"
 msgid ""
 "Draw Keisho's own crosshair. Turn off if the gun has its own sight (e.g. a "
 "Sinden). Positional-gun titles always draw their own regardless."
-msgstr "Dessine le viseur de Keisho. Coupez-le si le pistolet a sa propre visée (un Sinden par exemple). Les jeux à pistolet positionnel dessinent toujours le leur."
+msgstr ""
+"Dessine le viseur de Keisho. Coupez-le si le pistolet a sa propre visée (un "
+"Sinden par exemple). Les jeux à pistolet positionnel dessinent toujours le "
+"leur."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3118,7 +3387,9 @@ msgid ""
 "A gamepad's stick points at the screen: the crosshair sits in the centre at "
 "rest and reaches the edge at full tilt. Off, the stick moves the crosshair "
 "like a mouse."
-msgstr "Le stick d'une manette vise l'écran : au repos le viseur est au centre, à fond il atteint le bord. Coupé, le stick déplace le viseur comme une souris."
+msgstr ""
+"Le stick d'une manette vise l'écran : au repos le viseur est au centre, à "
+"fond il atteint le bord. Coupé, le stick déplace le viseur comme une souris."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3135,7 +3406,9 @@ msgstr "Visée centrée au stick"
 msgid ""
 "Hide the white flash Virtua Cop, Virtua Cop 2 and House of the Dead show on "
 "each shot."
-msgstr "Masque le flash blanc que Virtua Cop, Virtua Cop 2 et House of the Dead affichent à chaque tir."
+msgstr ""
+"Masque le flash blanc que Virtua Cop, Virtua Cop 2 et House of the Dead "
+"affichent à chaque tir."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3171,7 +3444,9 @@ msgstr "Recul"
 msgid ""
 "Kick the gun's rumble motor on each shot, for guns that have one (Sinden and "
 "similar). No effect on a gun without a motor."
-msgstr "Lance le moteur de recul du pistolet à chaque tir, pour ceux qui en ont un (Sinden et semblables). Sans effet sur un pistolet sans moteur."
+msgstr ""
+"Lance le moteur de recul du pistolet à chaque tir, pour ceux qui en ont un "
+"(Sinden et semblables). Sans effet sur un pistolet sans moteur."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3252,7 +3527,9 @@ msgstr "Boutons du pistolet, joueur %d"
 msgid ""
 "Click a value, then press the button on that player's gun. With no gun, a "
 "mouse button binds too."
-msgstr "Cliquez sur une valeur, puis appuyez sur le bouton du pistolet de ce joueur. Sans pistolet, un bouton de souris s'affecte aussi."
+msgstr ""
+"Cliquez sur une valeur, puis appuyez sur le bouton du pistolet de ce joueur. "
+"Sans pistolet, un bouton de souris s'affecte aussi."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3269,7 +3546,9 @@ msgstr "Bordure Sinden"
 msgid ""
 "A bright frame around the game image that a Sinden gun's camera tracks for "
 "aiming. Only shown in light-gun mode."
-msgstr "Un cadre lumineux autour de l'image du jeu, que la caméra d'un pistolet Sinden suit pour viser. Affiché seulement en mode pistolet."
+msgstr ""
+"Un cadre lumineux autour de l'image du jeu, que la caméra d'un pistolet "
+"Sinden suit pour viser. Affiché seulement en mode pistolet."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3391,7 +3670,9 @@ msgstr "Tapez pour chercher. Les flèches ou la croix choisissent."
 msgid ""
 "No ROM archives were found in the ROM folders. Set them in Settings > Paths, "
 "then relaunch."
-msgstr "Aucune archive ROM trouvée dans les dossiers des ROM. Définissez-les dans Réglages > Chemins, puis relancez."
+msgstr ""
+"Aucune archive ROM trouvée dans les dossiers des ROM. Définissez-les dans "
+"Réglages > Chemins, puis relancez."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3462,6 +3743,37 @@ msgstr "Contraste élevé"
 #, no-c-format
 msgid "black, white and yellow; heavier lines"
 msgstr "noir, blanc et jaune ; traits plus épais"
+
+#, no-c-format
+#~ msgid ""
+#~ "Every game louder or quieter, over its per-game volume: for a cabinet "
+#~ "whose games play quieter than its front end. Above 100% loud sounds can "
+#~ "clip."
+#~ msgstr ""
+#~ "Tous les jeux plus forts ou plus faibles, en plus de leur volume par "
+#~ "jeu : pour une borne dont les jeux sonnent moins fort que son front-end. "
+#~ "Au-dessus de 100 %, les sons forts peuvent saturer."
+
+#, no-c-format
+#~ msgid "Every game, over its own level."
+#~ msgstr "Tous les jeux, en plus de leur propre niveau."
+
+#, no-c-format
+#~ msgid "Master volume"
+#~ msgstr "Volume général"
+
+#, no-c-format
+#~ msgid ""
+#~ "A gain on every force of the drive board. At 100%, the board's full power "
+#~ "(63) gives the wheel's full force, every force in proportion. 200% "
+#~ "doubles every force: those above half the board's power (32, Sega Rally's "
+#~ "strongest torque) then saturate."
+#~ msgstr ""
+#~ "Un gain sur chaque force de la carte de direction. À 100 %, la pleine "
+#~ "puissance de la carte (63) donne la pleine force du volant, chaque force "
+#~ "en proportion. 200 % double chaque force : celles au-dessus de la moitié "
+#~ "de la puissance de la carte (32, le couple le plus fort de Sega Rally) "
+#~ "saturent alors."
 
 #, no-c-format
 #~ msgid "Square pixels"

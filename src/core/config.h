@@ -562,22 +562,37 @@ struct Config {
     /// The music board's level in percent, for the games with one.
     u32 music_volume = 100;
 
+    /// Each platform's level in percent (Model 1, Model 2, Model 3), over the
+    /// per-game volume: their sound boards do not output the same level, and
+    /// the games played quieter than a front end. The defaults bring a race's
+    /// crest (the 95th percentile of its 1 s peaks, measured in play for
+    /// Model 1/2 and in attract for Model 3) to about 85-90 % of full scale.
+    u32 model1_volume = 130;
+    u32 model2_volume = 140;
+    u32 model3_volume = 120;
+
     /// Play the rear pair of a four-speaker cabinet (Scud Race, Daytona USA 2,
     /// Sega Rally 2, The Lost World) on rear speakers, opening the output
     /// with four channels; off folds them into the front pair.
     bool surround = false;
 
     static constexpr u32 kDefaultGameVolume = 100;
-    static constexpr u32 kMaxGameVolume     = 150;
+    static constexpr u32 kMaxGameVolume     = 300;
+    static constexpr u32 kMaxPlatformVolume = 400;
+    static constexpr u32 kMaxMusicVolume    = 200;
+    static constexpr u32 kMaxFfbStrength    = 300;
 
-    /// The volume to apply to `family` now.
-    [[nodiscard]] u32 volume_for(const std::string& family) const
+    /// The volume to apply to `family` of Model `platform` (1, 2 or 3) now:
+    /// the platform's level times the game's own.
+    [[nodiscard]] u32 volume_for(const std::string& family, int platform) const
     {
-        if (!game_volume) {
-            return kDefaultGameVolume;
+        u32 own = kDefaultGameVolume;
+        if (game_volume) {
+            const auto found = game_volumes.find(family);
+            own = found != game_volumes.end() ? found->second : kDefaultGameVolume;
         }
-        const auto found = game_volumes.find(family);
-        return found != game_volumes.end() ? found->second : kDefaultGameVolume;
+        const u32 level = platform == 1 ? model1_volume : platform == 3 ? model3_volume : model2_volume;
+        return own * level / 100;
     }
 
     // -- cabinet link (networking) -----------------------------------------

@@ -89,12 +89,17 @@
 //       The game's backup RAM and EEPROM written to the saves folder now, as
 //       a window writes them on exit; the agent never does by itself.
 //       Answer: "ok".
+//   wav PATH / wav
+//       Record the sound board's output from the next frame on, unscaled (no
+//       volume applied); `wav` alone stops and writes it to PATH as a WAV.
+//       Answer: "ok", or "err" when nothing records or the file fails.
 //   quit
 //       Answer: "bye".
 #include "agent.h"
 
 #include "core/log.h"
 #include "core/types.h"
+#include "hw/model2_debug.h"
 #include "hw/model2_machine_base.h"
 #include "hw/model2_softrender.h"
 #include "hw/save_state_io.h"
@@ -610,6 +615,8 @@ int run_agent(hw::Model2MachineBase& machine, hw::SoundBoard* sound, const rom::
     }
     std::vector<FfbRecord>   ffb_log;
     std::vector<BoardRecord> board_log;
+    std::string              wav_path;  ///< recording the sound when set
+    std::vector<s16>         wav_samples;
     bool                     servo   = false;
     int                      settle  = 2;    ///< ms, with a device.
     u64                      nmis    = 0;    ///< The board's interrupts run.
@@ -743,6 +750,10 @@ int run_agent(hw::Model2MachineBase& machine, hw::SoundBoard* sound, const rom::
                 if (sound != nullptr) {
                     if (show) {
                         show->sound(sound->pending_samples());
+                    }
+                    if (!wav_path.empty()) {
+                        const std::span<const s16> produced = sound->pending_samples();
+                        wav_samples.insert(wav_samples.end(), produced.begin(), produced.end());
                     }
                     sound->clear_pending_samples();
                 }
@@ -943,6 +954,20 @@ int run_agent(hw::Model2MachineBase& machine, hw::SoundBoard* sound, const rom::
         } else if (std::strcmp(command, "nvram") == 0) {
             machine.save_nvram();
             std::printf("ok\n");
+        } else if (std::strcmp(command, "wav") == 0) {
+            char path[1024] = {};
+            if (std::sscanf(line, "%*s %1023[^\r\n]", path) == 1) {
+                wav_path = path;
+                wav_samples.clear();
+                std::printf(sound != nullptr ? "ok\n" : "err\n");
+            } else if (wav_path.empty() || sound == nullptr) {
+                std::printf("err\n");
+            } else {
+                const bool written = hw::write_wav(wav_path, wav_samples, sound->sample_rate());
+                wav_path.clear();
+                wav_samples.clear();
+                std::printf(written ? "ok\n" : "err\n");
+            }
         } else if (std::strcmp(command, "ram") == 0) {
             unsigned offset = 0, length = 0;
             std::sscanf(line, "%*s %x %x", &offset, &length);

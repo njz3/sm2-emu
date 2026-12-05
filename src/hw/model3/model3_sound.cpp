@@ -408,8 +408,10 @@ void Model3Sound::flush_chunk()
 
 void Model3Sound::mix_down(u32 frames)
 {
-    // The stereo fold is (front + rear) / 2 per side. QuadMix puts the master
-    // in the centre and keeps the slave's stereo.
+    // The stereo fold sums front and rear per side, as an amplifier fed by
+    // both boards does; halving them (as Supermodel does) lost 6 dB of every
+    // sound only one SCSP plays. QuadMix puts the master in the centre and
+    // keeps the slave's stereo.
     for (u32 i = 0; i < frames; ++i) {
         const s32 fl = m_front[i * 2];
         const s32 fr = m_front[i * 2 + 1];
@@ -418,12 +420,12 @@ void Model3Sound::mix_down(u32 frames)
         s32 l;
         s32 r;
         if (m_layout == rom::Model3Audio::QuadMix) {
-            const s32 centre = (fl + fr) / 4;
-            l = centre + rl / 2;
-            r = centre + rr / 2;
+            const s32 centre = (fl + fr) / 2;
+            l = centre + rl;
+            r = centre + rr;
         } else {
-            l = (fl + rl) / 2;
-            r = (fr + rr) / 2;
+            l = fl + rl;
+            r = fr + rr;
         }
         m_pending.push_back(static_cast<s16>(std::clamp(l, -32768, 32767)));
         m_pending.push_back(static_cast<s16>(std::clamp(r, -32768, 32767)));
