@@ -567,9 +567,11 @@ struct Config {
     /// the games played quieter than a front end. The defaults bring a race's
     /// crest (the 95th percentile of its 1 s peaks, measured in play for
     /// Model 1/2 and in attract for Model 3) to about 85-90 % of full scale.
+    /// Model 3 stays at 100: on a cabinet its attract already reached full
+    /// scale at 120 (Daytona 2 up to 119 %), louder than measured here.
     u32 model1_volume = 130;
     u32 model2_volume = 140;
-    u32 model3_volume = 120;
+    u32 model3_volume = 100;
 
     /// Play the rear pair of a four-speaker cabinet (Scud Race, Daytona USA 2,
     /// Sega Rally 2, The Lost World) on rear speakers, opening the output
