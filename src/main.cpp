@@ -147,6 +147,15 @@ void apply_input_background(bool on)
     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, on ? "1" : "0");
 }
 
+/// Lets SDL read the keyboard while the window is not in front: on Windows,
+/// raw keyboard input registered as an input sink. Off, the keyboard goes
+/// back to the window's own messages. Other platforms ignore both hints.
+void apply_keyboard_background(bool on)
+{
+    SDL_SetHint(SDL_HINT_WINDOWS_RAW_KEYBOARD_INPUTSINK, on ? "1" : "0");
+    SDL_SetHint(SDL_HINT_WINDOWS_RAW_KEYBOARD, on ? "1" : "0");
+}
+
 /// Build the input layer's wheel settings from the persisted config.
 [[nodiscard]] sm2::osd::Input::WheelSettings wheel_settings_from(const sm2::Config& c)
 {
@@ -1264,6 +1273,7 @@ void merge_file_settings(Options* options, const sm2::Config& from_file)
     options->config.wheel_accel_device  = from_file.wheel_accel_device;
     options->config.wheel_brake_device  = from_file.wheel_brake_device;
     options->config.input_background    = from_file.input_background;
+    options->config.keyboard_background = from_file.keyboard_background;
     options->config.wheel_steer_degrees = from_file.wheel_steer_degrees;
     options->config.wheel_lock_degrees  = from_file.wheel_lock_degrees;
     options->config.wheel_rumble          = from_file.wheel_rumble;
@@ -2787,6 +2797,8 @@ int main(int argc, char** argv)
         osd::Input input;
         bool input_background = options.config.input_background;
         apply_input_background(input_background);
+        bool keyboard_background = options.config.keyboard_background;
+        apply_keyboard_background(keyboard_background);
         input.set_pad_devices(options.config.pad_device);
         input.set_gun_devices(options.config.gun_devices);
         if (!input.init(wheel_settings_from(options.config))) {
@@ -3150,6 +3162,10 @@ int main(int argc, char** argv)
             if (options.config.input_background != input_background) {
                 input_background = options.config.input_background;
                 apply_input_background(input_background);
+            }
+            if (options.config.keyboard_background != keyboard_background) {
+                keyboard_background = options.config.keyboard_background;
+                apply_keyboard_background(keyboard_background);
             }
 
             // Scripted key presses due now (KEISHO_UI_SCRIPT): a press and a

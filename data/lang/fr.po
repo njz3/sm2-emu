@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Keisho\n"
 "Report-Msgid-Bugs-To: https://github.com/Keisho-Emu/Keisho/issues\n"
-"POT-Creation-Date: 2026-12-06 00:31+0100\n"
+"POT-Creation-Date: 2026-12-07 11:05+0100\n"
 "PO-Revision-Date: 2026-10-09 12:00+1000\n"
 "Last-Translator: machine translation, needs review\n"
 "Language-Team: French\n"
@@ -1134,7 +1134,11 @@ msgid ""
 "Every game of this platform louder or quieter, over its per-game volume: the "
 "sound boards do not all output the same level, and a cabinet's games may "
 "play quieter than its front end. Above 100% loud sounds can clip."
-msgstr "Tous les jeux de cette plateforme plus forts ou plus faibles, en plus de leur volume par jeu : les cartes son ne sortent pas toutes le même niveau, et les jeux d'une borne peuvent sonner moins fort que son front-end. Au-dessus de 100 %, les sons forts peuvent saturer."
+msgstr ""
+"Tous les jeux de cette plateforme plus forts ou plus faibles, en plus de "
+"leur volume par jeu : les cartes son ne sortent pas toutes le même niveau, "
+"et les jeux d'une borne peuvent sonner moins fort que son front-end. Au-"
+"dessus de 100 %, les sons forts peuvent saturer."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2019,12 +2023,9 @@ msgstr "Jeu"
 #: src/osd/gui.cpp
 #, no-c-format
 msgid ""
-"Wheels and gamepads keep working while the window is not in front. Keyboard "
-"and mouse still need the window in front."
-msgstr ""
-"Les volants et les manettes restent actifs quand la fenêtre n'est pas au "
-"premier plan. Le clavier et la souris ont toujours besoin de la fenêtre au "
-"premier plan."
+"Wheels and gamepads keep working while the window is not in front. The mouse "
+"still needs the window in front."
+msgstr "Les volants et les manettes restent actifs quand la fenêtre n'est pas au premier plan. La souris a toujours besoin de la fenêtre au premier plan."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2035,6 +2036,24 @@ msgstr "Manettes en arrière-plan"
 #, no-c-format
 msgid "Pads and wheels work while the window is behind."
 msgstr "Manettes et volants marchent fenêtre en arrière-plan."
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"The keyboard keeps working while the window is not in front, Esc and the "
+"other shortcuts included: a game started behind a front end still quits on "
+"its key. The program in front sees the same keys. Windows only."
+msgstr "Le clavier reste actif quand la fenêtre n'est pas au premier plan, Échap et les autres raccourcis compris : un jeu lancé derrière un front-end se quitte toujours par sa touche. Le programme au premier plan reçoit les mêmes touches. Windows uniquement."
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Background keyboard input"
+msgstr "Clavier en arrière-plan"
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Keys work while the window is behind."
+msgstr "Les touches marchent fenêtre en arrière-plan."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -3743,6 +3762,15 @@ msgstr "Contraste élevé"
 #, no-c-format
 msgid "black, white and yellow; heavier lines"
 msgstr "noir, blanc et jaune ; traits plus épais"
+
+#, no-c-format
+#~ msgid ""
+#~ "Wheels and gamepads keep working while the window is not in front. "
+#~ "Keyboard and mouse still need the window in front."
+#~ msgstr ""
+#~ "Les volants et les manettes restent actifs quand la fenêtre n'est pas au "
+#~ "premier plan. Le clavier et la souris ont toujours besoin de la fenêtre "
+#~ "au premier plan."
 
 #, no-c-format
 #~ msgid ""

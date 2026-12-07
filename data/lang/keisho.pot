@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Keisho\n"
 "Report-Msgid-Bugs-To: https://github.com/Keisho-Emu/Keisho/issues\n"
-"POT-Creation-Date: 2026-12-06 00:31+0100\n"
+"POT-Creation-Date: 2026-12-07 11:05+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1888,8 +1888,8 @@ msgstr ""
 #: src/osd/gui.cpp
 #, no-c-format
 msgid ""
-"Wheels and gamepads keep working while the window is not in front. Keyboard "
-"and mouse still need the window in front."
+"Wheels and gamepads keep working while the window is not in front. The mouse "
+"still needs the window in front."
 msgstr ""
 
 #: src/osd/gui.cpp
@@ -1900,6 +1900,24 @@ msgstr ""
 #: src/osd/gui.cpp
 #, no-c-format
 msgid "Pads and wheels work while the window is behind."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid ""
+"The keyboard keeps working while the window is not in front, Esc and the "
+"other shortcuts included: a game started behind a front end still quits on "
+"its key. The program in front sees the same keys. Windows only."
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Background keyboard input"
+msgstr ""
+
+#: src/osd/gui.cpp
+#, no-c-format
+msgid "Keys work while the window is behind."
 msgstr ""
 
 #: src/osd/gui.cpp

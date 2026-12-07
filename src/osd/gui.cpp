@@ -1690,10 +1690,15 @@ void Gui::page_system(ui::Kit& kit, Config& config)
     kit.end_group();
 
     kit.begin_group(tr("Play"));
-    kit.tip(tr("Wheels and gamepads keep working while the window is not in front. Keyboard and mouse "
-               "still need the window in front."));
+    kit.tip(tr("Wheels and gamepads keep working while the window is not in front. The mouse still needs "
+               "the window in front."));
     kit.toggle(tr("Background controller input"), tr("Pads and wheels work while the window is behind."),
                config.input_background);
+    kit.tip(tr("The keyboard keeps working while the window is not in front, Esc and the other shortcuts "
+               "included: a game started behind a front end still quits on its key. The program in front "
+               "sees the same keys. Windows only."));
+    kit.toggle(tr("Background keyboard input"), tr("Keys work while the window is behind."),
+               config.keyboard_background);
     // The tip's text must outlive the row that shows it.
     const char* rewind_key = hotkey_name(config, Config::Hotkey::Rewind);
     std::string rewind_tip = tr("Keeps the last stretch of play in memory. Hold the rewind key and the game runs "

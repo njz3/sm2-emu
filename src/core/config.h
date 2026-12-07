@@ -231,6 +231,11 @@ struct Config {
     /// Read wheels and gamepads while the window is not in front.
     bool input_background = false;
 
+    /// Read the keyboard while the window is not in front (Windows: raw
+    /// input), Esc and the other shortcuts included, so that a game started
+    /// behind a front end still quits on its key. No effect elsewhere.
+    bool keyboard_background = false;
+
     /// Force feedback on a wheel that supports it. Off, the wheel still steers.
     bool wheel_ffb = true;
 

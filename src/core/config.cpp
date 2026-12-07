@@ -1090,6 +1090,10 @@ bool load_config_stream(std::istream& file, const std::string& path, Config* out
             if (!parse_bool(value, &out->input_background)) {
                 bad_value();
             }
+        } else if (key == "keyboard_background") {
+            if (!parse_bool(value, &out->keyboard_background)) {
+                bad_value();
+            }
         } else {
             known = false;
         }
@@ -1719,6 +1723,7 @@ void write_config(std::ostream& out, const Config& config)
         << "language = " << config.language << "\n"
         << "theme = " << config.theme << "\n"
         << "input_background = " << bool_text(config.input_background) << "\n"
+        << "keyboard_background = " << bool_text(config.keyboard_background) << "\n"
         << "rewind = " << bool_text(config.rewind) << "\n"
         << "rewind_buffer_mb = " << config.rewind_buffer_mb << "\n";
     for (u32 h = 0; h < Config::kHotkeyCount; ++h) {
