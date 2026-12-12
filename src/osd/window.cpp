@@ -51,9 +51,15 @@ bool Window::create(const WindowConfig& config)
         // here, with SDL's diagnostics, rather than at instance creation.
         if (!SDL_Vulkan_LoadLibrary(nullptr)) {
             SM2_ERROR("SDL_Vulkan_LoadLibrary failed: %s", SDL_GetError());
+#if defined(SDL_PLATFORM_WINDOWS)
+            SM2_ERROR("Vulkan needs a graphics card and driver that support it: "
+                      "update the card's driver. Cards from before about 2014 "
+                      "have none.");
+#else
             SM2_ERROR("A Vulkan loader is required. On Linux install "
                       "libvulkan1/vulkan-loader; on macOS install the Vulkan SDK "
                       "and source its setup-env.sh so MoltenVK is discoverable.");
+#endif
             return false;
         }
         flags |= SDL_WINDOW_VULKAN;
@@ -61,9 +67,13 @@ bool Window::create(const WindowConfig& config)
         // As above: report a missing GL library here.
         if (!SDL_GL_LoadLibrary(nullptr)) {
             SM2_ERROR("SDL_GL_LoadLibrary failed: %s", SDL_GetError());
+#if defined(SDL_PLATFORM_WINDOWS)
+            SM2_ERROR("OpenGL comes with the graphics card's driver: install or update it.");
+#else
             SM2_ERROR("An OpenGL loader is required. On Linux this is normally "
                       "provided by the GPU driver package (mesa or the vendor's "
                       "own driver).");
+#endif
             return false;
         }
         flags |= SDL_WINDOW_OPENGL;

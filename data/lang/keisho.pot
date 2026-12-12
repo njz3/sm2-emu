@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Keisho\n"
 "Report-Msgid-Bugs-To: https://github.com/Keisho-Emu/Keisho/issues\n"
-"POT-Creation-Date: 2026-12-07 11:05+0100\n"
+"POT-Creation-Date: 2026-12-12 21:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/main.cpp
+#, no-c-format
+msgid ""
+"Keisho cannot draw on this graphics card: neither Vulkan, OpenGL nor the "
+"software renderer could start.\n"
+"\n"
+"Update the graphics driver. If that does not help, the card is too old: "
+"Keisho needs Vulkan 1.3 or OpenGL 4.1."
+msgstr ""
 
 #: src/main.cpp
 #, no-c-format

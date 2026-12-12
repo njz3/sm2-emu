@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Keisho\n"
 "Report-Msgid-Bugs-To: https://github.com/Keisho-Emu/Keisho/issues\n"
-"POT-Creation-Date: 2026-12-07 11:05+0100\n"
+"POT-Creation-Date: 2026-12-12 21:29+0100\n"
 "PO-Revision-Date: 2026-10-09 12:00+1000\n"
 "Last-Translator: machine translation, needs review\n"
 "Language-Team: French\n"
@@ -14,6 +14,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Language-Name: Français\n"
 "X-Language-Name-English: French\n"
+
+#: src/main.cpp
+#, no-c-format
+msgid ""
+"Keisho cannot draw on this graphics card: neither Vulkan, OpenGL nor the "
+"software renderer could start.\n"
+"\n"
+"Update the graphics driver. If that does not help, the card is too old: "
+"Keisho needs Vulkan 1.3 or OpenGL 4.1."
+msgstr ""
+"Keisho ne peut pas afficher avec cette carte graphique : ni Vulkan, ni "
+"OpenGL, ni le rendu logiciel n'ont pu démarrer.\n"
+"\n"
+"Mettez à jour le pilote graphique. Si cela ne suffit pas, la carte est trop "
+"ancienne : Keisho a besoin de Vulkan 1.3 ou d'OpenGL 4.1."
 
 #: src/main.cpp
 #, no-c-format
@@ -2025,7 +2040,9 @@ msgstr "Jeu"
 msgid ""
 "Wheels and gamepads keep working while the window is not in front. The mouse "
 "still needs the window in front."
-msgstr "Les volants et les manettes restent actifs quand la fenêtre n'est pas au premier plan. La souris a toujours besoin de la fenêtre au premier plan."
+msgstr ""
+"Les volants et les manettes restent actifs quand la fenêtre n'est pas au "
+"premier plan. La souris a toujours besoin de la fenêtre au premier plan."
 
 #: src/osd/gui.cpp
 #, no-c-format
@@ -2043,7 +2060,11 @@ msgid ""
 "The keyboard keeps working while the window is not in front, Esc and the "
 "other shortcuts included: a game started behind a front end still quits on "
 "its key. The program in front sees the same keys. Windows only."
-msgstr "Le clavier reste actif quand la fenêtre n'est pas au premier plan, Échap et les autres raccourcis compris : un jeu lancé derrière un front-end se quitte toujours par sa touche. Le programme au premier plan reçoit les mêmes touches. Windows uniquement."
+msgstr ""
+"Le clavier reste actif quand la fenêtre n'est pas au premier plan, Échap et "
+"les autres raccourcis compris : un jeu lancé derrière un front-end se quitte "
+"toujours par sa touche. Le programme au premier plan reçoit les mêmes "
+"touches. Windows uniquement."
 
 #: src/osd/gui.cpp
 #, no-c-format

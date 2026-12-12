@@ -43,6 +43,7 @@ bool GlBackend::init(osd::Window& window, const BackendConfig& config)
 
     ContextConfig context_config;
     context_config.vsync = config.vsync;
+    context_config.gl41  = config.gl41_path;
 #if defined(SM2_FORCE_GLES)
     context_config.es_mode = true;
 #endif
@@ -95,7 +96,8 @@ bool GlBackend::init(osd::Window& window, const BackendConfig& config)
         SM2_ERROR("gl: could not create the 2D pipeline");
         return false;
     }
-    if (!m_polygons.init(m_render_scale)) {
+    m_present_only = config.present_only;
+    if (!m_present_only && !m_polygons.init(m_render_scale)) {
         SM2_ERROR("gl: could not create the 3D pipeline");
         return false;
     }
@@ -214,7 +216,9 @@ void GlBackend::upload_tilemap(std::span<const u32> below, std::span<const u32> 
 void GlBackend::submit_polygons(const hw::Model2MachineBase* machine,
                                 const hw::Model2Video&       video)
 {
-    m_polygons.build(machine, video);
+    if (!m_present_only) {
+        m_polygons.build(machine, video);
+    }
 }
 
 void GlBackend::render_polygons()
@@ -228,7 +232,7 @@ void GlBackend::composite_native_frame(u32 background_rgba, bool skip_3d)
     m_tilemaps.draw_below(background_rgba);
     // Render test mode shows the host's framebuffer bank instead of the 3D
     // pass; the caller has already composed it into the layers below.
-    if (!skip_3d) {
+    if (!skip_3d && !m_present_only) {
         m_polygons.draw_polygons();
     }
     m_tilemaps.draw_above();

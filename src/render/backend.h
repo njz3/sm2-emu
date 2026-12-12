@@ -213,6 +213,14 @@ struct BackendConfig {
     /// composite run at N*native. The software renderer forces this to 1.
     u32 render_scale = 1;
 
+    /// OpenGL only: take the 4.1 path (no compute, no storage buffers) even on
+    /// a newer context, for drivers that fail to link the 4.3 one.
+    bool gl41_path = false;
+
+    /// OpenGL only: leave out the Model 1/2 3D pipeline. The software renderer
+    /// draws, the GPU shows its picture.
+    bool present_only = false;
+
     PresentOptions     present;
     EnhancementOptions enhancement;
 };

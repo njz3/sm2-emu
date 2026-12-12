@@ -34,6 +34,7 @@ namespace sm2::render::gl {
 struct ContextConfig {
     bool vsync   = true;
     bool es_mode = false;  ///< Request a GLES 3.1 context instead of GL 4.3 (or 4.1) core.
+    bool gl41    = false;  ///< Ask for 4.1 core, and use nothing newer whatever is granted.
 };
 
 /// Owns the GL context, the driver's extension flags and the device name.

@@ -147,6 +147,35 @@ void apply_input_background(bool on)
     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, on ? "1" : "0");
 }
 
+/// An error box for a start that failed before any window could show it. On
+/// Windows it closes by itself after 20 s: a cabinet may have nothing to click
+/// OK with, and its front end waits for us to exit.
+void show_startup_error(const char* text)
+{
+#if defined(SDL_PLATFORM_WINDOWS)
+    // In user32 since XP, but in no header.
+    using MessageBoxTimeoutProc = int(__stdcall*)(void*, const wchar_t*, const wchar_t*, unsigned,
+                                                  unsigned short, unsigned long);
+    constexpr unsigned      kIconErrorForeground = 0x10U | 0x10000U;  // MB_ICONERROR | MB_SETFOREGROUND
+    constexpr unsigned long kTimeoutMs           = 20000;
+    if (SDL_SharedObject* user32 = SDL_LoadObject("user32.dll")) {
+        const auto box = reinterpret_cast<MessageBoxTimeoutProc>(
+            SDL_LoadFunction(user32, "MessageBoxTimeoutW"));
+        bool shown = false;
+        if (box != nullptr) {
+            const std::wstring wide  = std::filesystem::u8path(text).wstring();
+            const std::wstring title = std::filesystem::u8path(kWindowName).wstring();
+            shown = box(nullptr, wide.c_str(), title.c_str(), kIconErrorForeground, 0, kTimeoutMs) != 0;
+        }
+        SDL_UnloadObject(user32);
+        if (shown) {
+            return;
+        }
+    }
+#endif
+    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, kWindowName, text, nullptr);
+}
+
 /// Lets SDL read the keyboard while the window is not in front: on Windows,
 /// raw keyboard input registered as an input sink. Off, the keyboard goes
 /// back to the window's own messages. Other platforms ignore both hints.
@@ -2528,7 +2557,17 @@ int main(int argc, char** argv)
         // Each factory exists only when its SM2_BUILD_* option was on.
         osd::Window                      window;
         std::unique_ptr<render::Backend> backend;
+        // Test-only: fail this many attempts first, to walk the fallbacks below.
+        int forced_failures = 0;
+        if (const char* env = std::getenv("SM2_TEST_BACKEND_FAILURES")) {
+            forced_failures = std::atoi(env);
+        }
         const auto open_backend = [&](bool opengl) {
+            if (forced_failures > 0) {
+                --forced_failures;
+                SM2_ERROR("SM2_TEST_BACKEND_FAILURES: this attempt fails on purpose");
+                return false;
+            }
             window_config.graphics_api = opengl ? osd::GraphicsApi::OpenGl
                                                 : osd::GraphicsApi::Vulkan;
 #if defined(SM2_HAVE_OPENGL_ES)
@@ -2578,7 +2617,41 @@ int main(int argc, char** argv)
             opened              = open_backend(true);
         }
 #endif
+#if defined(SM2_HAVE_OPENGL_DESKTOP)
+        // Some drivers (Intel HD Graphics of 2013) grant 4.3 but cannot link
+        // the Model 1/2 3D pipeline. On that card the 4.1 path, at native
+        // scale, suits Model 3, while it draws Model 2 slowly and with black
+        // surfaces: there the CPU draws and the GPU only shows the picture.
+        // For this run; nothing is saved.
         if (!opened) {
+            backend_config.gl41_path    = true;
+            backend_config.render_scale = 1;
+            if (machine_m3 != nullptr && !options.start_in_software_renderer) {
+                SM2_WARN("OpenGL 4.3 failed; trying the OpenGL 4.1 path at native scale");
+                opened = open_backend(true);
+            }
+        }
+        if (!opened) {
+            SM2_WARN("no GPU renderer suits this card; falling back to the software renderer");
+            options.start_in_software_renderer = true;
+            backend_config.present_only        = true;
+            opened                             = open_backend(true);
+        }
+        present_with_opengl = present_with_opengl || backend_config.gl41_path;
+#endif
+        if (!opened) {
+            SM2_ERROR("no renderer could start on this graphics card");
+            // Said on screen too: started from a front end, the log goes unseen.
+            // Not in a scripted run, which has nobody to close it.
+            if (options.run_frames == 0) {
+                i18n::init();
+                i18n::set_language(options.config.language);
+                show_startup_error(
+                    i18n::translate(N_("Keisho cannot draw on this graphics card: neither Vulkan, OpenGL nor "
+                                       "the software renderer could start.\n\nUpdate the graphics driver. If "
+                                       "that does not help, the card is too old: Keisho needs Vulkan 1.3 or "
+                                       "OpenGL 4.1.")));
+            }
             SDL_Quit();
             return 1;
         }

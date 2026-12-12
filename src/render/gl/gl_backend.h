@@ -132,6 +132,7 @@ private:
     bool                 m_model3_async = false;
     Model3Pass           m_model3;
     u32                  m_model3_width = 0;
+    bool                 m_present_only = false;  // BackendConfig::present_only
     u32                  m_model3_wide  = 0;  // set_widescreen()'s wide_background
 
     bool m_capture_requested = false;

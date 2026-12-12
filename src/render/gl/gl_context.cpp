@@ -80,7 +80,7 @@ bool Context::init(osd::Window& window, const ContextConfig& config)
     } else {
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
-        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
+        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, config.gl41 ? 1 : 3);
     }
     // The default framebuffer needs neither depth nor stencil: the 3D pass's
     // stencil lives on the composite FBO, and the window only receives the
@@ -90,7 +90,7 @@ bool Context::init(osd::Window& window, const ContextConfig& config)
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
 
     m_context = SDL_GL_CreateContext(m_window);
-    if (m_context == nullptr && !config.es_mode) {
+    if (m_context == nullptr && !config.es_mode && !config.gl41) {
         // macOS stops at 4.1 core: no compute, which the GPU tilemap and
         // texture decode fall back from.
         SM2_INFO("gl: no 4.3 core context (%s); trying 4.1 core", SDL_GetError());
@@ -117,6 +117,17 @@ bool Context::init(osd::Window& window, const ContextConfig& config)
         return false;
     }
     resolve_buffer_storage(SDL_GL_GetProcAddress, config.es_mode);
+
+    // Which card and driver, for a report of one that fails further on.
+    using GetStringProc = const GLubyte*(APIENTRYP)(GLenum);
+    if (const auto get_string =
+            reinterpret_cast<GetStringProc>(SDL_GL_GetProcAddress("glGetString"))) {
+        const auto text = [&](GLenum name) {
+            const auto* value = reinterpret_cast<const char*>(get_string(name));
+            return value != nullptr ? value : "?";
+        };
+        SM2_INFO("gl: %s, driver %s", text(GL_RENDERER), text(GL_VERSION));
+    }
 
     // Check the version granted, which can be higher than the one requested.
     s32 major = 0;
@@ -159,7 +170,7 @@ bool Context::init(osd::Window& window, const ContextConfig& config)
             m_context = nullptr;
             return false;
         }
-        m_has_compute = (major > 4) || (major == 4 && minor >= 3);
+        m_has_compute = !config.gl41 && ((major > 4) || (major == 4 && minor >= 3));
         m_has_buffer_storage = has_gl_extension("GL_ARB_buffer_storage");
         m_device_name = "OpenGL " + std::to_string(major) + "." + std::to_string(minor)
                       + " core";

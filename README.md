@@ -106,6 +106,11 @@ need OpenGL 4.3, OpenGL ES 3.1 or Vulkan. On macOS, which stops at OpenGL 4.1,
 the OpenGL renderer falls back to a 4.1 path; Vulkan (MoltenVK) is the better
 choice there, and the only one that widens 2D backgrounds in 16:9.
 
+When the chosen renderer cannot start, Keisho tries the next one for that run:
+Vulkan, OpenGL 4.3, then the OpenGL 4.1 path at native scale for a Model 3 game,
+or the software renderer for the others. All of them need OpenGL 4.1 at least to
+show their picture. If none starts, a message says so.
+
 ### By platform
 
 | Platform | Notes |
