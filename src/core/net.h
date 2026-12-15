@@ -165,7 +165,9 @@ private:
 /// A blocking TCP connection for a link whose small messages go back and forth
 /// each frame: sends are not held back to be grouped (Nagle's algorithm off),
 /// and a far end gone raises no signal. Errors surface through valid() and
-/// last_error(); a failed send or read closes the connection.
+/// last_error(); a failed send or read closes the connection. Idle, it is
+/// probed (keepalive), so that a far end that vanished without a word, its
+/// computer restarted, is found out within 15 seconds or so.
 class TcpStream {
 public:
     TcpStream() = default;
@@ -189,6 +191,11 @@ public:
     /// Wait timeout_ms at most for something to read (or the far end gone);
     /// 0 only looks.
     [[nodiscard]] bool wait_readable(int timeout_ms) const;
+
+    /// Whether the far end is still there, without reading what it sent; closes
+    /// the connection when not. Never waits. A far end gone after data not yet
+    /// read shows once they are.
+    bool check_alive();
 
     /// Read exactly size bytes, each part waited for timeout_ms at most. False
     /// (the connection closed) when the far end has gone or is silent.

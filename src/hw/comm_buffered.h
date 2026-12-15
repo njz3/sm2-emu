@@ -42,16 +42,14 @@ public:
     };
 
     /// Listen on local_ip:port (empty: every interface) for the previous
-    /// cabinet; connect to next_ip:next_port. Both made in the background.
-    BufferedLink(const std::string& local_ip, u16 port, std::string next_ip, u16 next_port);
+    /// cabinet; connect to next_ip:next_port. Both made in the background, the
+    /// listening tried again until local_ip is there: a game started with the
+    /// computer can be ahead of its network.
+    BufferedLink(std::string local_ip, u16 port, std::string next_ip, u16 next_port);
     ~BufferedLink();
 
     BufferedLink(const BufferedLink&)            = delete;
     BufferedLink& operator=(const BufferedLink&) = delete;
-
-    /// False when the listening socket could not be made (error() says why).
-    [[nodiscard]] bool ok() const;
-    [[nodiscard]] const std::string& error() const { return m_error; }
 
     /// The game enabled the board: a new handshake.
     void start();
@@ -87,6 +85,7 @@ private:
     enum class State { Idle, Handshake, Ready, Broken };
 
     void connect_loop();
+    bool listen();
     bool send_packet(std::span<const u8> payload);
     Received receive_packet(int timeout_ms);
     Received receive_segment(int timeout_ms);
@@ -99,10 +98,10 @@ private:
     bool send_index(u32 round, u8 total, u8 playable);
     Step exchange(std::span<const u8> own);
 
+    std::string m_local_ip;
     u16         m_port = 0;
     std::string m_next_ip;
     u16         m_next_port = 0;
-    std::string m_error;
 
     // The connections: the background thread makes a missing one; the frame's
     // thread uses them, each under its mutex.

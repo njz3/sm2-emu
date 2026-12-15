@@ -28,6 +28,7 @@
 #    include <winsock2.h>
 #    include <ws2tcpip.h>
 #    include <iphlpapi.h>
+#    include <mstcpip.h>
 #    pragma comment(lib, "Ws2_32.lib")
 #    pragma comment(lib, "Iphlpapi.lib")
 #else
@@ -620,6 +621,27 @@ void TcpStream::adopt(Fd fd)
 #if defined(SO_NOSIGPIPE)
     setsockopt(raw_fd(fd), SOL_SOCKET, SO_NOSIGPIPE, &yes, sizeof yes);
 #endif
+    // Keepalive: probed after 3 idle seconds, then every second, 10 times.
+#if defined(_WIN32)
+    tcp_keepalive keepalive{1, 3000, 1000};
+    DWORD         returned = 0;
+    WSAIoctl(raw_fd(fd), SIO_KEEPALIVE_VALS, &keepalive, sizeof keepalive, nullptr, 0, &returned,
+             nullptr, nullptr);
+#else
+    setsockopt(raw_fd(fd), SOL_SOCKET, SO_KEEPALIVE, &yes, sizeof yes);
+    const int idle = 3;
+#    if defined(TCP_KEEPIDLE)
+    setsockopt(raw_fd(fd), IPPROTO_TCP, TCP_KEEPIDLE, &idle, sizeof idle);
+#    elif defined(TCP_KEEPALIVE)
+    setsockopt(raw_fd(fd), IPPROTO_TCP, TCP_KEEPALIVE, &idle, sizeof idle);
+#    endif
+#    if defined(TCP_KEEPINTVL) && defined(TCP_KEEPCNT)
+    const int interval = 1;
+    const int count    = 10;
+    setsockopt(raw_fd(fd), IPPROTO_TCP, TCP_KEEPINTVL, &interval, sizeof interval);
+    setsockopt(raw_fd(fd), IPPROTO_TCP, TCP_KEEPCNT, &count, sizeof count);
+#    endif
+#endif
     m_fd = fd;
 }
 
@@ -690,6 +712,21 @@ bool TcpStream::send_all(std::span<const u8> data)
 bool TcpStream::wait_readable(int timeout_ms) const
 {
     return valid() && wait_for(m_fd, false, timeout_ms);
+}
+
+bool TcpStream::check_alive()
+{
+    if (!wait_readable(0)) {
+        return valid();
+    }
+    char      byte = 0;
+    const int n    = ::recv(raw_fd(m_fd), &byte, 1, MSG_PEEK);
+    if (n <= 0) {
+        m_last_error = n == 0 ? "closed by the far end" : last_socket_error();
+        close();
+        return false;
+    }
+    return true;
 }
 
 bool TcpStream::read_exact(u8* data, usize size, int timeout_ms)

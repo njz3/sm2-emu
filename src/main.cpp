@@ -1132,8 +1132,8 @@ struct LoadedMachine {
 }
 
 /// Attach a LAN transport to the link board when linking is on, else restore
-/// the loopback. A socket that fails to bind is not fatal: the board just
-/// never links.
+/// the loopback. A socket that fails to bind is not fatal: it is tried
+/// again, and the board does not link until it is there.
 void configure_cabinet_link(sm2::hw::Machine& machine,
                             const sm2::Config&          config)
 {
@@ -1149,11 +1149,6 @@ void configure_cabinet_link(sm2::hw::Machine& machine,
         auto link = std::make_unique<hw::BufferedLink>(
             config.link_local_ip, static_cast<u16>(config.link_port), config.link_next_ip,
             static_cast<u16>(config.link_next_port));
-        if (!link->ok()) {
-            SM2_WARN("cabinet link disabled: %s", link->error().c_str());
-            machine.comm().set_transport(nullptr);
-            return;
-        }
         machine.comm().set_transport(nullptr);
         machine.comm().set_buffered(std::move(link));
         SM2_INFO("cabinet link enabled, buffered (cabinet %u)", config.link_cabinet_index);
@@ -1165,11 +1160,6 @@ void configure_cabinet_link(sm2::hw::Machine& machine,
         config.link_next_ip, static_cast<u16>(config.link_next_port),
         // Model 3 needs every segment; Model 1/2 drop stale frames.
         machine.as_model3() != nullptr ? 4096 : hw::UdpTransport::kBacklog);
-    if (!transport->ok()) {
-        SM2_WARN("cabinet link disabled: %s", transport->error().c_str());
-        machine.comm().set_transport(nullptr);
-        return;
-    }
     machine.comm().set_transport(std::move(transport));
     machine.comm().set_link_delay(config.link_delay);
     SM2_INFO("cabinet link enabled (cabinet %u): listening %s:%u, next %s:%u",

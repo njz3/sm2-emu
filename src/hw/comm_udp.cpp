@@ -26,15 +26,25 @@ namespace sm2::hw {
 
 UdpTransport::UdpTransport(const std::string& local_ip, u16 local_port,
                            std::string next_ip, u16 next_port, std::size_t backlog)
-    : m_next_ip(std::move(next_ip)), m_next_port(next_port), m_backlog(backlog)
+    : m_local_ip(local_ip), m_local_port(local_port), m_next_ip(std::move(next_ip)),
+      m_next_port(next_port), m_backlog(backlog)
 {
-    if (!m_socket.open(local_ip, local_port)) {
-        SM2_WARN("m2comm: link socket failed: %s", m_socket.last_error().c_str());
-        return;
+    if (!open()) {
+        SM2_WARN("m2comm: link cannot listen yet, tried again every second: %s",
+                 m_socket.last_error().c_str());
+    }
+}
+
+bool UdpTransport::open()
+{
+    m_open_tried = std::chrono::steady_clock::now();
+    if (!m_socket.open(m_local_ip, m_local_port)) {
+        return false;
     }
     SM2_INFO("m2comm: link listening on %s:%u, sending to %s:%u",
-             local_ip.empty() ? "*" : local_ip.c_str(), local_port,
+             m_local_ip.empty() ? "*" : m_local_ip.c_str(), m_local_port,
              m_next_ip.empty() ? "(none)" : m_next_ip.c_str(), m_next_port);
+    return true;
 }
 
 void UdpTransport::send(std::span<const u8> frame)
@@ -49,7 +59,10 @@ void UdpTransport::send(std::span<const u8> frame)
 
 void UdpTransport::drain()
 {
-    if (!m_socket.valid()) return;
+    if (!m_socket.valid()
+        && (std::chrono::steady_clock::now() - m_open_tried < std::chrono::seconds(1) || !open())) {
+        return;
+    }
     std::vector<u8> datagram;
     while (m_socket.recv_from(datagram)) {
         if (m_rx.size() >= m_backlog) {

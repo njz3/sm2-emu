@@ -24,6 +24,7 @@
 #include "core/types.h"
 #include "hw/comm_transport.h"
 
+#include <chrono>
 #include <cstddef>
 #include <deque>
 #include <optional>
@@ -41,12 +42,10 @@ public:
 
     /// Bind local_ip:local_port to receive on and remember where to send. Empty
     /// local_ip listens on every interface; empty next_ip means no forwarding
-    /// (tail of a chain). On failure ok() is false and the transport is inert.
+    /// (tail of a chain). A bind that fails is tried again every second: a game
+    /// started with the computer can be ahead of its network.
     UdpTransport(const std::string& local_ip, u16 local_port,
                  std::string next_ip, u16 next_port, std::size_t backlog = kBacklog);
-
-    [[nodiscard]] bool               ok() const { return m_socket.valid(); }
-    [[nodiscard]] const std::string& error() const { return m_socket.last_error(); }
 
     void                           send(std::span<const u8> frame) override;
     std::optional<std::vector<u8>> recv() override;
@@ -55,8 +54,12 @@ public:
 
 private:
     void drain();  ///< Pull every waiting datagram off the socket into m_rx.
+    bool open();
 
     net::UdpSocket m_socket;
+    std::string    m_local_ip;
+    u16            m_local_port = 0;
+    std::chrono::steady_clock::time_point m_open_tried;
     std::string    m_next_ip;
     u16            m_next_port = 0;
 

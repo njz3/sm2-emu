@@ -37,6 +37,7 @@ constexpr int kConnectTimeoutMs  = 100;
 // firewall letting no TCP in on the port.
 constexpr u64 kConnectWarnMs     = 5000;
 constexpr u32 kMaxPacket         = 0x10000;
+constexpr u64 kListenRetryMs     = 1000;
 
 // Packet types, the payload's first byte.
 constexpr u8 kGuidPacket    = 1;  // u64 GUID, u32 round
@@ -52,18 +53,26 @@ u64 now_ms()
 
 }  // namespace
 
-BufferedLink::BufferedLink(const std::string& local_ip, u16 port, std::string next_ip,
-                           u16 next_port)
-    : m_port(port), m_next_ip(std::move(next_ip)), m_next_port(next_port)
+BufferedLink::BufferedLink(std::string local_ip, u16 port, std::string next_ip, u16 next_port)
+    : m_local_ip(std::move(local_ip)), m_port(port), m_next_ip(std::move(next_ip)),
+      m_next_port(next_port)
 {
-    if (!m_listen.open(local_ip, port)) {
-        m_error = m_listen.last_error();
-        return;
+    if (!listen()) {
+        SM2_WARN("m2comm: buffered link cannot listen yet, tried again every second: %s",
+                 m_listen.last_error().c_str());
     }
     m_thread = std::thread([this] { connect_loop(); });
+}
+
+bool BufferedLink::listen()
+{
+    if (!m_listen.open(m_local_ip, m_port)) {
+        return false;
+    }
     SM2_INFO("m2comm: buffered link listening on %s:%u, connecting to %s:%u",
-             local_ip.empty() ? "*" : local_ip.c_str(), port,
+             m_local_ip.empty() ? "*" : m_local_ip.c_str(), m_port,
              m_next_ip.empty() ? "(none)" : m_next_ip.c_str(), m_next_port);
+    return true;
 }
 
 BufferedLink::~BufferedLink()
@@ -79,24 +88,26 @@ BufferedLink::~BufferedLink()
     }
 }
 
-bool BufferedLink::ok() const
-{
-    return m_listen.valid();
-}
-
 // The connections to the next cabinet and from the previous one, made again in
 // the background whenever one is missing, so that nothing waits for them. A
-// connection in use by the frame's thread is there.
+// connection in use by the frame's thread is there. The others are looked at:
+// the frame's thread finds one dead only by using it, and two cabinets each
+// waiting for the other's first word would keep a dead one for good.
 void BufferedLink::connect_loop()
 {
     bool logged        = false;
     bool warned        = false;
     u64  missing_since = now_ms();
+    u64  listen_tried  = now_ms();
     while (!m_quit) {
+        if (!m_listen.valid() && now_ms() - listen_tried >= kListenRetryMs) {
+            listen();
+            listen_tried = now_ms();
+        }
         bool send_ok = false;
         {
             std::unique_lock lock(m_send_mutex, std::try_to_lock);
-            send_ok = !lock.owns_lock() || m_send.valid();
+            send_ok = !lock.owns_lock() || m_send.check_alive();
         }
         if (!send_ok) {
             net::TcpStream stream;
@@ -109,7 +120,7 @@ void BufferedLink::connect_loop()
         bool receive_ok = false;
         {
             std::unique_lock lock(m_receive_mutex, std::try_to_lock);
-            receive_ok = !lock.owns_lock() || m_receive.valid();
+            receive_ok = !lock.owns_lock() || m_receive.check_alive();
         }
         if (!receive_ok) {
             net::TcpStream stream = m_listen.accept();
