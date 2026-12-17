@@ -259,6 +259,7 @@ struct Options {
     } given;
 
     bool        show_help  = false;
+    bool        show_version = false;
     bool        list_gpus  = false;
     bool        list_games = false;
     bool        list_gamepads = false;
@@ -364,6 +365,9 @@ void print_usage()
         "\n"
         "Options:\n"
         "  -h, --help          Show this message\n"
+        "      --version       Print one line and quit: keisho <version> FFB\n"
+        "                      Edition (<32|64>-bit), the version as the release\n"
+        "                      archive names it\n"
         "      --config <dir>  Directory holding keisho.ini, used for both\n"
         "                      reading and saving settings; a game's own\n"
         "                      <set>.ini there is read instead when there is one\n"
@@ -610,6 +614,8 @@ void copy_in(const std::filesystem::path& from, const std::filesystem::path& to,
 
         if (std::strcmp(arg, "-h") == 0 || std::strcmp(arg, "--help") == 0) {
             out->show_help = true;
+        } else if (std::strcmp(arg, "--version") == 0) {
+            out->show_version = true;
         } else if (std::strcmp(arg, "--list-gpus") == 0) {
             out->list_gpus = true;
         } else if (std::strcmp(arg, "--list-games") == 0) {
@@ -1408,6 +1414,15 @@ int main(int argc, char** argv)
     }
     if (options.show_help) {
         print_usage();
+        return 0;
+    }
+    if (options.show_version) {
+        // The same line as the other emulators of the cabinets' image, for
+        // their scripts: name, version as the release archive has it, edition,
+        // width.
+        std::printf("keisho " SM2_BUILD_VERSION "-njz3 FFB Edition (%d-bit)\n",
+                    static_cast<int>(sizeof(void*) * 8));
+        std::fflush(stdout);
         return 0;
     }
 

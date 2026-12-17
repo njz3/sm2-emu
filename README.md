@@ -174,12 +174,17 @@ ctest --test-dir build
 ## Running
 
 ```sh
+./build/bin/keisho --version
 ./build/bin/keisho --list-games
 ./build/bin/keisho --list-gpus
 ./build/bin/keisho [--graphics-backend <software|vulkan|opengl>] \
                     [--render-scale <1-8>] \
                     [--fullscreen] [--no-vsync] [--game <set>] vf2.zip
 ```
+
+`--version` prints one line and quits, for scripts that check which build is
+installed: `keisho v0.9.63-82-g718676a-njz3 FFB Edition (64-bit)`, the version
+as the release archive names it (`git describe`, then the fork).
 
 No ROMs are included. Games are identified by the CRC32 of their contents, not
 by file name, so one merged archive can hold several revisions and `--game`
