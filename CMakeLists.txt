@@ -121,6 +121,12 @@ elseif(WIN32)
     if(MSVC)
         add_compile_options(/utf-8)
     endif()
+    # __FILE__ (the Vulkan error messages, SDL's assertions) would put the build
+    # machine's folders in the executable: keep the path from the source root.
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+        file(TO_NATIVE_PATH "${CMAKE_SOURCE_DIR}/" SM2_TRIM_ROOT)
+        add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:/d1trimfile:${SM2_TRIM_ROOT}>")
+    endif()
 else()
     message(WARNING "Keisho has not been tested on ${CMAKE_SYSTEM_NAME}")
 endif()
