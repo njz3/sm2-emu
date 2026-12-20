@@ -1,4 +1,4 @@
-# Keisho — the build's version, as `git describe --tags --exclude dev` names it
+# Keisho — the build's version, as `git describe --tags --match v[0-9]*` names it
 # (v0.9.54-59-g9c0c080, the release packages' name), for the window's title.
 #
 # Run as a script at every build (cmake -P), so that a new commit shows
@@ -11,10 +11,13 @@
 
 set(version "")
 if(SM2_GIT)
-    # Not upstream's "dev" tag: it moves to its latest main, so once merged it
-    # would be the nearest tag and name every build dev-N-g....
+    # Only upstream's version tags (v0.9.63...). Not its "dev" tag: it moves
+    # to its latest main, so once merged it would be the nearest tag and name
+    # every build dev-N-g.... Nor the fork's GitHub release tags
+    # (keisho-v0.9.63-86-g992e784-njz3): fetched, they would name the next
+    # builds keisho-...-njz3-1-g... instead of v0.9.63-87-g....
     execute_process(
-        COMMAND "${SM2_GIT}" describe --tags --exclude dev
+        COMMAND "${SM2_GIT}" describe --tags --match v[0-9]*
         WORKING_DIRECTORY "${SM2_SOURCE_DIR}"
         RESULT_VARIABLE result
         OUTPUT_VARIABLE version
