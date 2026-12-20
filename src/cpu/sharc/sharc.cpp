@@ -86,6 +86,19 @@ static constexpr unsigned op_get_jump_e(u64 opcode)    { return unsigned((opcode
 static constexpr unsigned op_get_rs(u64 opcode)        { return unsigned((opcode >> 12) & 0xf); }
 static constexpr unsigned op_get_ra(u64 opcode)        { return unsigned((opcode >> 8) & 0xf); }
 
+/// IF FLAGn_IN / NOT FLAGn_IN JUMP (PC, 0): a plain relative jump (no delay,
+/// no loop abort, no interrupt clear) to itself on one of the four input flags.
+static constexpr bool is_flag_wait_jump(u64 opcode)
+{
+    if (((opcode >> 32) & 0xff80) != 0x0700) return false;  // relative jump
+    if ((opcode & 0xffffff) != 0) return false;              // offset 0: itself
+    if (op_get_jump_la(opcode) || op_get_jump_ci(opcode) || op_get_jump_j(opcode)) return false;
+    const unsigned cond = (opcode >> 33) & 0x1f;
+    return (cond >= 0x09 && cond <= 0x0c) || (cond >= 0x19 && cond <= 0x1c);
+}
+static_assert(is_flag_wait_jump(0x071200000000ULL), "vstriker's IF FLAG0_IN JUMP (PC, 0)");
+static_assert(!is_flag_wait_jump(0x06120002010eULL), "an absolute jump is not the wait");
+
 // DMA packing modes
 static constexpr int DMA_PMODE_NO_PACKING = 0;
 static constexpr int DMA_PMODE_16_32      = 1;
@@ -453,6 +466,20 @@ s32 SHARC::run(s32 cycles)
             && m_astat == m_astat_old && m_astat_old == m_astat_old_old
             && m_astat_old_old == m_astat_old_old_old
             && !DO_CONDITION_CODE(m_laddr.code)) {
+            m_instruction_count += static_cast<u64>(m_icount);
+            m_icount = 0;
+        }
+
+        // The same wait written as IF FLAGn_IN JUMP (PC, 0), a non-delayed
+        // relative jump to itself on an input flag (Virtua Striker's
+        // microcode). The flags only change when the host runs, so with
+        // nothing else pending it would spin until the end of the slice.
+        if (m_icount > 0 && is_flag_wait_jump(m_opcode) && m_daddr == m_pc
+            && m_faddr == m_pc + 1 && m_nfaddr == m_pc + 2
+            && ((m_stky & LSEM) || m_pc != m_laddr.addr)
+            && m_systemreg_latency_cycles <= 0 && m_irq_pending == 0
+            && (m_dma_status & ((1u << 6) | (1u << 7))) == 0 && !m_write_stalled
+            && IF_CONDITION_CODE(op_get_cond(m_opcode))) {
             m_instruction_count += static_cast<u64>(m_icount);
             m_icount = 0;
         }
